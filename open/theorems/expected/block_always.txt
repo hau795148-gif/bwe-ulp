@@ -1,0 +1,2 @@
+coin rate 0.02348 (3/128 = 0.02344)
+block always: excess 8.92 (9), longest run 31 (62), probe rate 0.0319, misses 341.0 +- 0.0 = 0.71 %

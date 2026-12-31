@@ -1,0 +1,2 @@
+coin rate 0.02348 (3/128 = 0.02344)
+floor low   : excess 4.95 (9), longest run 62 (62), probe rate 0.0309, misses 355.5 +- 3.3 = 0.74 %, bound 858.1

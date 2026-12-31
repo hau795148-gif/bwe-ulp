@@ -1,0 +1,95 @@
+{
+ "steps": [
+  [
+   "variant_4 (",
+   1309.9,
+   638.7
+  ],
+  [
+   "variant_5d (",
+   1108.1,
+   584.0
+  ],
+  [
+   "variant_6 =",
+   891.3,
+   498.0
+  ],
+  [
+   "variant_7-C",
+   821.2,
+   442.0
+  ],
+  [
+   "+ M1",
+   773.1,
+   416.9
+  ],
+  [
+   "+ M2",
+   725.0,
+   407.3
+  ],
+  [
+   "variant_8 final",
+   546.3,
+   351.5
+  ]
+ ],
+ "off": [
+  [
+   "B |",
+   17.8,
+   -0.9
+  ],
+  [
+   "G5 |",
+   9.7,
+   13.4
+  ],
+  [
+   "M1 |",
+   8.8,
+   6.1
+  ],
+  [
+   "M2 |",
+   6.3,
+   2.3
+  ],
+  [
+   "C (div",
+   3.3,
+   4.5
+  ],
+  [
+   "NN_MAC |",
+   2.8,
+   1.5
+  ]
+ ],
+ "closed": [
+  [
+   "G4",
+   23.0
+  ],
+  [
+   "floor",
+   12.55
+  ],
+  [
+   "G7",
+   -2.2999999999999545
+  ],
+  [
+   "W",
+   -6.5
+  ],
+  [
+   "D1",
+   -9.099999999999909
+  ]
+ ],
+ "bar": 16.389,
+ "note": "off: percent change with one mechanism replaced, corrected power count. steps and closed: microwatts of successive design generations and of rejected ideas, earlier power count, kept as history; do not mix them with off."
+}

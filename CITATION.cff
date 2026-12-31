@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the paper and the package."
+type: software
+title: "Reproducibility package for: Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Provably Minimal Self-Checking"
+version: "1.0"
+license:
+  - Apache-2.0
+  - CC-BY-NC-4.0
+authors:
+  - family-names: "Huynh"
+    given-names: "Long Hau"
+  - family-names: "Pham"
+    given-names: "Hoai Luan"
+  - family-names: "Le"
+    given-names: "Vu Trung Duong"
+  - family-names: "Nakashima"
+    given-names: "Yasuhiko"
+  - family-names: "Ruan"
+    given-names: "Shanq-Jang"
+preferred-citation:
+  type: unpublished
+  title: "Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Provably Minimal Self-Checking"
+  authors:
+    - family-names: "Huynh"
+      given-names: "Long Hau"
+    - family-names: "Pham"
+      given-names: "Hoai Luan"
+    - family-names: "Le"
+      given-names: "Vu Trung Duong"
+    - family-names: "Nakashima"
+      given-names: "Yasuhiko"
+    - family-names: "Ruan"
+      given-names: "Shanq-Jang"

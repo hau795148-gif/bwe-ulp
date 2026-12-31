@@ -1,0 +1,6 @@
+512 keys, 48000 hops, adversary: probe excess <= 9 in all; mean misses outside probes 349.0 +- 4.5, bound 650.3; mean rate 0.73 %
+old chip, one job of T s: bound below 2 % only for T > 115.3 s; new chip: start-up term 1.43 s of misses once per reset
+1 h: bound 0.801 %
+8 h: bound 0.796 %
+24 h: bound 0.871 %
+48 h: bound 1.020 %

@@ -1,0 +1,136 @@
+panel,upstream,downstream,flow,rate_hz,index,group,label,instance,clock_net,access_enable_net
+functional_edges,PCM input,Window and FFT,input PCM,,,,,,,
+functional_edges,Window and FFT,Band-exact engine,spectral features,,,,,,,
+functional_edges,Band-exact engine,ISTFT and WOLA,retained generated spectrum,,,,,,,
+functional_edges,ISTFT and WOLA,PCM output,output PCM,,,,,,,
+functional_edges,Predictor slot,Probe scheduler,candidate K,,,,,,,
+functional_edges,Probe scheduler,Band-exact engine,active K and probe request,,,,,,,
+functional_edges,Band-exact engine,Predictor slot,checked features,,,,,,,
+observed_pins,,,,16000,0,engine,nn,instance_001,pin_group_1,
+observed_pins,,,,16000,1,engine,fft,instance_002,pin_group_2,
+observed_pins,,,,16000,2,engine,lbf,instance_003,pin_group_3,
+observed_pins,,,,16000,3,engine,head,instance_004,pin_group_4,
+observed_pins,,,,16000,4,engine,wola,instance_005,pin_group_5,
+observed_pins,,,,16000,5,engine,front_math,instance_006,pin_group_6,
+observed_pins,,,,16000,6,engine,src_window,instance_007,pin_group_7,
+observed_pins,,,,16000,7,predictor,predictor,instance_008,instance_009,
+observed_pins,,,,16000,8,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_010,clknet_a3_16,(a3_rn_1798474056) && ((a3_rn_1798474064) | (a3_rn_9928))
+observed_pins,,,,16000,9,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_011,a3_rn_9923,(a3_rn_9890) && ((a3_rn_11331) | (a3_rn_9880))
+observed_pins,,,,16000,10,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_012,a3_rn_9943,(a3_rn_1672) && ((a3_rn_9245) | (a3_rn_10013))
+observed_pins,,,,16000,11,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_013,clknet_a3_15,(a3_rn_9985) && ((a3_rn_10003) | (a3_rn_10016))
+observed_pins,,,,16000,12,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_014,clknet_a3_18,(clknet_a3_805) && ((clknet_a3_804) | (clknet_a3_803))
+observed_pins,,,,16000,13,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_015,instance_016,(clknet_a3_808) && ((clknet_a3_807) | (clknet_a3_806))
+observed_pins,,,,16000,14,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_017,a3_rn_9795,(clknet_a3_811) && ((clknet_a3_810) | (clknet_a3_809))
+observed_pins,,,,16000,15,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_018,a3_rn_9788,(a3_rn_8128) && ((a3_rn_11846) | (a3_rn_11104))
+observed_pins,,,,16000,16,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_019,clknet_a3_10,(a3_rn_11259) && ((a3_rn_1798496292) | (a3_rn_11235))
+observed_pins,,,,16000,17,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_020,a3_rn_9922,(clknet_a3_814) && ((a3_rn_1798474074) | (a3_rn_11736))
+observed_pins,,,,16000,18,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_021,clknet_a3_13,(a3_rn_1798466122) && ((a3_rn_12110) | (a3_rn_11866))
+observed_pins,,,,16000,19,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_022,clknet_a3_11,(a3_rn_1798496807) && ((a3_rn_1798505367) | (a3_rn_9885))
+observed_pins,,,,16000,20,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_023,a3_rn_10025,(a3_rn_1798466063) && ((a3_rn_1798496450) | (clknet_a3_173))
+observed_pins,,,,16000,21,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_024,a3_rn_9918,instance_025
+observed_pins,,,,16000,22,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_026,a3_rn_9944,(a3_rn_1798496919) && ((net112374) | (a3_rn_1798475005))
+observed_pins,,,,16000,23,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_027,clknet_a3_14,(clknet_a3_797) && ((clknet_a3_284) | (clknet_a3_290))
+observed_pins,,,,16000,24,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_028,a3_rn_9854,(a3_rn_9870) && ((a3_rn_9807) | (a3_rn_9876))
+observed_pins,,,,16000,25,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_029,clknet_a3_15,(a3_rn_9891) && ((a3_rn_10009) | (a3_rn_9954))
+observed_pins,,,,16000,26,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_030,a3_rn_10015,(clknet_a3_799) && ((clknet_a3_309) | (clknet_a3_310))
+observed_pins,,,,16000,27,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_031,clknet_a3_17,instance_032
+observed_pins,,,,16000,28,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_033,a3_rn_9903,(a3_rn_11055) && ((net100876) | (a3_rn_11571))
+observed_pins,,,,16000,29,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_034,clknet_a3_21,(net94374) && ((net94414) | (net95729))
+observed_pins,,,,16000,30,sram,RM_IHPSG13_1P_256x48_c2_bm_bist,instance_035,clknet_a3_21,(net94372) && ((net94379) | (net96080))
+observed_pins,,,,16000,31,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_036,clknet_a3_11,instance_037
+observed_pins,,,,16000,32,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_038,a3_rn_10028,instance_039
+observed_pins,,,,16000,33,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_040,a3_rn_10017,(clknet_a3_823) && ((a3_rn_9961) | (a3_rn_9917))
+observed_pins,,,,16000,34,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_041,a3_rn_9786,instance_042
+observed_pins,,,,16000,35,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_043,clknet_a3_13,(clknet_a3_824) && ((clknet_a3_553) | (a3_rn_9864))
+observed_pins,,,,16000,36,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_044,a3_rn_9986,(a3_rn_12232) && ((a3_rn_1798475430) | (a3_rn_12191))
+observed_pins,,,,16000,37,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_045,a3_rn_10043,(a3_rn_1950000001) && ((net95082) | (a3_rn_1950000017))
+observed_pins,,,,16000,38,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_046,a3_rn_9960,(a3_rn_1798473955) && ((a3_rn_1798475428) | (a3_rn_1798473506))
+observed_pins,,,,16000,39,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_047,clknet_a3_337,(a3_rn_1798474731) && ((net111727) | (net111804))
+observed_pins,,,,16000,40,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_048,clknet_a3_337,(a3_rn_1798474727) && ((a3_rn_1798474729) | (a3_rn_1798474827))
+observed_pins,,,,16000,41,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_049,a3_rn_9844,(a3_rn_1798474725) && ((a3_rn_1798496821) | (a3_rn_1798474815))
+observed_pins,,,,16000,42,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_050,a3_rn_10037,(net94065) && ((net94068) | (net97628))
+observed_pins,,,,16000,43,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_051,clknet_a3_347,(net94071) && ((net94073) | (net97632))
+observed_pins,,,,16000,44,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_052,a3_rn_9994,(a3_rn_1798475422) && ((net111796) | (a3_rn_1798475423))
+observed_pins,,,,16000,45,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_053,clknet_a3_349,instance_054
+observed_pins,,,,16000,46,sram,RM_IHPSG13_1P_1024x64_c2_bm_bist,instance_055,a3_rn_9971,(net111704) && ((net111705) | (net111724))
+observed_pins,,,,16000,47,sram,RM_IHPSG13_1P_1024x64_c2_bm_bist,instance_056,clknet_a3_349,instance_057
+observed_pins,,,,16000,48,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_058,a3_rn_10035,(a3_rn_10033) && ((a3_rn_9803) | (a3_rn_9797))
+observed_pins,,,,16000,49,sram,RM_IHPSG13_1P_256x48_c2_bm_bist,instance_059,a3_rn_9848,instance_060
+observed_pins,,,,16000,50,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_061,a3_rn_9822,instance_062
+observed_pins,,,,48000,0,engine,nn,instance_001,pin_group_1,
+observed_pins,,,,48000,1,engine,fft,instance_002,pin_group_2,
+observed_pins,,,,48000,2,engine,lbf,instance_003,pin_group_3,
+observed_pins,,,,48000,3,engine,head,instance_004,pin_group_4,
+observed_pins,,,,48000,4,engine,wola,instance_005,pin_group_5,
+observed_pins,,,,48000,5,engine,front_math,instance_006,pin_group_6,
+observed_pins,,,,48000,6,engine,src_window,instance_007,pin_group_7,
+observed_pins,,,,48000,7,predictor,predictor,instance_008,pin_group_17,
+observed_pins,,,,48000,8,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_063,a3_rn_12008,(a3_rn_11721) && ((clknet_a3_58) | (a3_rn_12015))
+observed_pins,,,,48000,9,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_012,clknet_a3_19,(a3_rn_9008101) && ((a3_rn_9003816) | (a3_rn_11747))
+observed_pins,,,,48000,10,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_013,clknet_a3_11,(net134152) && ((net134154) | (net134153))
+observed_pins,,,,48000,11,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_014,clknet_a3_12,(net134155) && ((net134157) | (net134156))
+observed_pins,,,,48000,12,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_015,clknet_a3_8,(net134158) && ((net134160) | (net134159))
+observed_pins,,,,48000,13,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_017,a3_rn_11856,(net143160) && ((net143158) | (net143159))
+observed_pins,,,,48000,14,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_064,a3_rn_11746,(a3_rn_13203) && ((a3_rn_13405) | (a3_rn_13303))
+observed_pins,,,,48000,15,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_065,a3_rn_14290,(a3_rn_9003855) && ((a3_rn_14051) | (a3_rn_13162))
+observed_pins,,,,48000,16,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_066,a3_rn_11656,(a3_rn_13606) && ((a3_rn_13057) | (a3_rn_14102))
+observed_pins,,,,48000,17,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_067,a3_rn_11899,(a3_rn_9004020) && ((a3_rn_9004310) | (a3_rn_9007639))
+observed_pins,,,,48000,18,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_068,clknet_a3_24,(a3_rn_9009507) && ((a3_rn_9009508) | (net134171))
+observed_pins,,,,48000,19,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_069,clknet_a3_19,(net134173) && ((net134175) | (net134174))
+observed_pins,,,,48000,20,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_070,clknet_a3_4,(net142816) && ((net134179) | (net134178))
+observed_pins,,,,48000,21,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_071,clknet_a3_13,(net143157) && ((net143028) | (net143029))
+observed_pins,,,,48000,22,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_072,clknet_a3_11,(net134186) && ((net134188) | (net134187))
+observed_pins,,,,48000,23,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_073,clknet_a3_12,(net134189) && ((net134191) | (net134190))
+observed_pins,,,,48000,24,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_074,clknet_a3_8,(net134192) && ((net134194) | (net134193))
+observed_pins,,,,48000,25,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_075,a3_rn_11988,(net143156) && ((net143154) | (net143155))
+observed_pins,,,,48000,26,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_018,a3_rn_11750,(a3_rn_11727) && ((a3_rn_13249) | (a3_rn_13618))
+observed_pins,,,,48000,27,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_019,clknet_a3_27,(a3_rn_9010235) && ((a3_rn_13425) | (a3_rn_9004472))
+observed_pins,,,,48000,28,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_020,clknet_a3_28,(a3_rn_9005114) && ((a3_rn_9004726) | (a3_rn_9004567))
+observed_pins,,,,48000,29,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_021,clknet_a3_29,(a3_rn_9009514) && ((a3_rn_9004822) | (a3_rn_9004866))
+observed_pins,,,,48000,30,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_076,clknet_a3_24,(net134205) && ((a3_rn_9003534) | (a3_rn_9009515))
+observed_pins,,,,48000,31,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_077,clknet_a3_1,(net134208) && ((net134210) | (net134209))
+observed_pins,,,,48000,32,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_078,clknet_a3_4,(net134211) && ((net134213) | (net134212))
+observed_pins,,,,48000,33,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_079,clknet_a3_13,(net143027) && ((net143025) | (net143026))
+observed_pins,,,,48000,34,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_080,clknet_a3_14,instance_081
+observed_pins,,,,48000,35,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_082,clknet_a3_17,(a3_rn_11871) && ((a3_rn_9002825) | (a3_rn_9002824))
+observed_pins,,,,48000,36,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_083,a3_rn_11735,instance_084
+observed_pins,,,,48000,37,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_085,clknet_a3_18,(a3_rn_9009518) && ((a3_rn_9009523) | (a3_rn_9009522))
+observed_pins,,,,48000,38,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_086,clknet_a3_11,(net134223) && ((net134225) | (a3_rn_9009524))
+observed_pins,,,,48000,39,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_087,clknet_a3_9,(net134226) && ((net134228) | (net134227))
+observed_pins,,,,48000,40,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_088,a3_rn_12032,(net134229) && ((net134231) | (net134230))
+observed_pins,,,,48000,41,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_089,clknet_a3_10,(net134232) && ((net134234) | (net134233))
+observed_pins,,,,48000,42,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_022,a3_rn_11761,(clknet_a3_620) && ((a3_rn_1798495845) | (clknet_a3_85))
+observed_pins,,,,48000,43,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_023,a3_rn_11912,(a3_rn_11948) && ((a3_rn_9003747) | (a3_rn_11873))
+observed_pins,,,,48000,44,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_024,a3_rn_11729,(a3_rn_11686) && ((clknet_a3_118) | (a3_rn_11847))
+observed_pins,,,,48000,45,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_090,clknet_a3_95,(a3_rn_11782) && ((net123839) | (net123842))
+observed_pins,,,,48000,46,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_026,clknet_a3_96,(a3_rn_9008866) && ((a3_rn_9009049) | (net125037))
+observed_pins,,,,48000,47,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_091,a3_rn_11976,(a3_rn_9010160) && ((net142764) | (a3_rn_9010159))
+observed_pins,,,,48000,48,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_027,a3_rn_11886,(a3_rn_11952) && ((a3_rn_11877) | (a3_rn_12012))
+observed_pins,,,,48000,49,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_028,a3_rn_11696,(clknet_a3_622) && ((clknet_a3_144) | (clknet_a3_146))
+observed_pins,,,,48000,50,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_029,a3_rn_11647,(clknet_a3_621) && ((clknet_a3_143) | (clknet_a3_145))
+observed_pins,,,,48000,51,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_030,a3_rn_11895,instance_092
+observed_pins,,,,48000,52,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_031,a3_rn_11691,instance_093
+observed_pins,,,,48000,53,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_033,a3_rn_11703,(a3_rn_9002663) && ((a3_rn_9009048) | (a3_rn_9009501))
+observed_pins,,,,48000,54,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_034,a3_rn_11908,(a3_rn_1798495358) && ((a3_rn_9008609) | (a3_rn_9008695))
+observed_pins,,,,48000,55,sram,RM_IHPSG13_1P_256x48_c2_bm_bist,instance_035,clknet_a3_32,(net142410) && ((net142413) | (net142486))
+observed_pins,,,,48000,56,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_036,a3_rn_11755,(a3_rn_11834) && ((a3_rn_11724) | (a3_rn_11987))
+observed_pins,,,,48000,57,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_038,clknet_a3_19,(a3_rn_11765) && ((a3_rn_11658) | (a3_rn_11928))
+observed_pins,,,,48000,58,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_040,a3_rn_12057,(a3_rn_11935) && ((a3_rn_11802) | (a3_rn_12013))
+observed_pins,,,,48000,59,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_041,a3_rn_11778,(a3_rn_11641) && ((a3_rn_11945) | (a3_rn_11794))
+observed_pins,,,,48000,60,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_043,a3_rn_11706,(a3_rn_11632) && ((clknet_a3_407) | (clknet_a3_409))
+observed_pins,,,,48000,61,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_044,a3_rn_11853,(a3_rn_9004431) && ((a3_rn_9004423) | (a3_rn_1960000024))
+observed_pins,,,,48000,62,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_045,a3_rn_11868,(a3_rn_9002843) && ((a3_rn_9008645) | (a3_rn_1798495571))
+observed_pins,,,,48000,63,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_046,clknet_a3_199,(a3_rn_9008631) && ((a3_rn_9008640) | (a3_rn_9008858))
+observed_pins,,,,48000,64,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_047,a3_rn_11978,(a3_rn_9002847) && ((a3_rn_9008636) | (a3_rn_1950000044))
+observed_pins,,,,48000,65,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_094,a3_rn_11744,(a3_rn_13407) && ((a3_rn_13570) | (a3_rn_13733))
+observed_pins,,,,48000,66,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_095,clknet_a3_209,(a3_rn_13212) && ((a3_rn_13418) | (a3_rn_13722))
+observed_pins,,,,48000,67,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_096,a3_rn_11671,(a3_rn_3879) && ((a3_rn_65) | (a3_rn_6829))
+observed_pins,,,,48000,68,sram,RM_IHPSG13_1P_512x64_c2_bm_bist,instance_097,clknet_a3_210,(a3_rn_9006766) && ((a3_rn_9006759) | (a3_rn_9005596))
+observed_pins,,,,48000,69,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_052,a3_rn_11739,(a3_rn_9008615) && ((a3_rn_9008860) | (a3_rn_9008620))
+observed_pins,,,,48000,70,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_053,a3_rn_11734,(a3_rn_13258) && ((a3_rn_15010) | (a3_rn_9004586))
+observed_pins,,,,48000,71,sram,RM_IHPSG13_1P_1024x64_c2_bm_bist,instance_055,clknet_a3_196,(a3_rn_9002838) && ((a3_rn_9010640) | (a3_rn_9010643))
+observed_pins,,,,48000,72,sram,RM_IHPSG13_1P_1024x64_c2_bm_bist,instance_056,clknet_a3_198,(a3_rn_1798495706) && ((a3_rn_1798495707) | (a3_rn_1798495714))
+observed_pins,,,,48000,73,sram,RM_IHPSG13_1P_256x64_c2_bm_bist,instance_058,a3_rn_11879,(a3_rn_11773) && ((a3_rn_11923) | (a3_rn_11776))
+observed_pins,,,,48000,74,sram,RM_IHPSG13_1P_1024x8_c2_bm_bist,instance_098,clknet_a3_16,(a3_rn_11766) && ((clknet_a3_587) | (clknet_a3_589))
+observed_pins,,,,48000,75,sram,RM_IHPSG13_1P_1024x16_c2_bm_bist,instance_099,a3_rn_11940,(clknet_a3_623) && ((a3_rn_11967) | (a3_rn_11906))
+observed_pins,,,,48000,76,sram,RM_IHPSG13_1P_64x64_c2_bm_bist,instance_061,a3_rn_11690,instance_100

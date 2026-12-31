@@ -1,0 +1,32 @@
+file,what_it_shows,source_receipt_sha256,receipt_kind
+b.json,"Board pairing, job counts, dropped slots and late programs",268772435aea83cfc3f4c4b37beb44eb688d328641d050f48ae4f5239f93e09c,source snapshot SHA256
+d.json,"Hold-out, interval, spectral and block summaries",d443e2232e266fd50cc812993f90a7ff901a9026143ff3f48e233911e25e2865,source snapshot SHA256
+e.json,"Listener, hop trace, energy, slack and physical summaries",62487d154dc2c0376b5a598c45eebced94f5ce472a3c7d81eae8efa16dead3df,source snapshot SHA256
+f.json,"Memory, operation counts, adaptive cutoff, quality and latency",6d0a4b02d6dfc2d9947f6df56ef7a11df0c26ab7b7f1e5e8eb7c67605d6628b2,source snapshot SHA256
+gpu_rows.json,GPU baseline display values,809276cf4c6148c6b0e09ffc2ec53154ca1122b5e02d28501a853ec654d35a74,source snapshot SHA256
+hop.json,"Ordinary, probe and forced-probe enable spans and cycle counts",e1bcf962542c25834cd4b9bdab058a8f9235f433bec99f4eb45f02d8e8a53ab8,source snapshot SHA256
+ledger.json,"Circuit ablation on the corrected power count, design generations on the earlier count",603ddb9edacbdb32b117a6a260cd753521f7cbabe5bd3e14d2b56e427fecdba7,result table SHA256
+m.json,Memory categories and capacities,29491e7bd46c163b554f754eeeabb02490a2fa7a7da9bab7bb7857da09cdd897,source snapshot SHA256
+plat.json,Platform figures by rate and program,8c4c0982ee9a7c60f03edcf01fe4e8dd4c5acbd86589cce95d2e6ad0b4fea0bd,source snapshot SHA256
+pol.json,Policy comparison summaries,9d86f762bf4e064e134d1404ade5a5a7cf5624208aa47fce6a0dc18a45612905,source snapshot SHA256
+polmap.json,"Policy miss, run-length and energy maps",0854a7008ef95e1ef92d22fba79997ca90d11859a777de63a15131cf7ebb443c,source snapshot SHA256
+t.json,"Probe trace, bounds, operation counts and layer spans",b65646371f61646f5a2dd9eb4e73e325e4e47e54b742d45749f0ced599237d8c,source snapshot SHA256
+tel.json,Telephone input and matched energy comparisons,005f11965d7415cb89156714884e75cf321b6aac329b1a8c0a6d2b7cd614cf42,source snapshot SHA256
+changed_input_parity.csv,Exact PCM comparison by clip and condition,02dd38630dddbe4866bacf0b4623e2fcba594b16d3fb2b911f017884def8a8db,results seal SHA256
+changed_input_baseline.csv,Changed-input software baseline scores,02dd38630dddbe4866bacf0b4623e2fcba594b16d3fb2b911f017884def8a8db,results seal SHA256
+changed_input_release.csv,Changed-input release model scores,02dd38630dddbe4866bacf0b4623e2fcba594b16d3fb2b911f017884def8a8db,results seal SHA256
+changed_input_contrasts.csv,Paired changed-input score contrasts and intervals,02dd38630dddbe4866bacf0b4623e2fcba594b16d3fb2b911f017884def8a8db,results seal SHA256
+changed_input_f15.csv,Verification of the weights used in the figure quality rows,02dd38630dddbe4866bacf0b4623e2fcba594b16d3fb2b911f017884def8a8db,results seal SHA256
+hearing_metrics_16k.csv,"HASPI and HASQI per clip, profile and mode at 16 kHz",5fca92e406287d3d2906f1c679375cd243a924fa028742540c71ac2675ded1b0,result table SHA256
+hearing_metrics_48k.csv,"HASPI and HASQI per clip, profile and mode at 48 kHz",c076da805d76def0a3b3d236bb7d86ad9e5ba32c1a0c9a540033e20966092dfe,result table SHA256
+hearing_control_16k.csv,"Control without the generated band, added after the main result",ba5982fdc1954431ceaf9bdca6f5f07519bd7de76a349726fa0adda3fb29d675,result table SHA256
+scores_vmasr_N.csv,"VM-ASR official weights, Nigerian English corpus",b3d4cbae4f2ab518c86b92721ca42a257e1b66b40588d372ee16670220d10fd7,result table SHA256
+scores_vmasr_A.csv,"VM-ASR official weights, Latin American Spanish corpus",f25519f13c32d937883e3080dac486c25cffd3faa0e26f3ad3f1b14d1b4e7a2d,result table SHA256
+scores_vmasr_V.csv,"VM-ASR official weights, VCTK clips",acb19b6c4b63095ea859652fc3cc72c62b2fac4b8b369d31c2fe893efa46ee70,result table SHA256
+scores_mdctgan_V.csv,"mdctGAN official weights, VCTK clips",65125e623f53441f9a674e52a51aa1b2c2ec8d060c0d1787d22ab194db49e983,result table SHA256
+scores_nuwave2_V.csv,"NU-Wave 2 official weights, VCTK clips",e87280598fbeb83d65420642d8179f6f034fccab9f02f3db3724f018c53316b4,result table SHA256
+scores_holdout.csv,"Per-clip scores of both networks, AP-BWE, interpolation and linear envelope on the two unseen corpora",7dad5ea1f449547ef34dc12825365df7a2ac1cce78643839b11aa7e9ecce9d9c,results seal SHA256
+scores_mdctgan_N.csv,"mdctGAN official weights, Nigerian English corpus",c2784fbd7c963d3361c3fa4ef87394136fa749e811a6553fc47d250716512877,result table SHA256
+scores_mdctgan_A.csv,"mdctGAN official weights, Latin American Spanish corpus",410fbb16688351de027a177a31143c2517ebf227353bd0d3ef4dc34dbcd6947d,result table SHA256
+scores_nuwave2_N.csv,"NU-Wave 2 official weights, Nigerian English corpus",f480848da1bf788177b602be096431dd582e01304d7a3bb8fcdacfe39a7458ed,result table SHA256
+scores_nuwave2_A.csv,"NU-Wave 2 official weights, Latin American Spanish corpus",c074e4eaaf09c3c31481ec3aa55f04d446036bc3fc801b189e3dd1f93035bf2b,result table SHA256

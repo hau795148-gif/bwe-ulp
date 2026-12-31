@@ -1,0 +1,15 @@
+design,program,rate_hz,cutoff_bin,stage,energy_uJ_per_5ms,change_percent
+All mechanisms,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.5287,0.00
+All mechanisms,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.6232,0.00
+Live range without its lower limit,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.9792,17.82
+Live range without its lower limit,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.6094,-0.85
+One clock for all units,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.7750,9.74
+One clock for all units,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.8413,13.44
+SRAM macros in place of row-gated memories,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.7520,8.83
+SRAM macros in place of row-gated memories,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.7221,6.09
+Parameters read in every step,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.6868,6.25
+Parameters read in every step,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.6610,2.33
+With divider,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.6122,3.30
+With divider,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.6966,4.52
+Wide shared multipliers,F-D,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,2.5987,2.77
+Wide shared multipliers,F-J,16000,64,post-CTS placement wires; typical corner; zero delay; corrected power count,1.6469,1.46

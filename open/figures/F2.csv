@@ -1,0 +1,237 @@
+panel,claim,work,evidence_code_and_key
+claim_chart,C1,GN 12462828,N L:9
+claim_chart,C1,Oticon 8976988,N L:10
+claim_chart,C1,Sivantos 11595770,N L:11
+claim_chart,C1,CN118173114,N L:12
+claim_chart,C1,Oticon 11330378,U A:11
+claim_chart,C1,Oticon 11696079,U A:11
+claim_chart,C2,GN 12462828,N L:9
+claim_chart,C2,Oticon 8976988,N L:10
+claim_chart,C2,Sivantos 11595770,N L:11
+claim_chart,C2,CN118173114,N L:12
+claim_chart,C2,Oticon 11330378,U A:11
+claim_chart,C2,Oticon 11696079,U A:11
+claim_chart,C3,GN 12462828,N L:9
+claim_chart,C3,Oticon 8976988,N L:10
+claim_chart,C3,Sivantos 11595770,N L:11
+claim_chart,C3,CN118173114,N L:12
+claim_chart,C3,Oticon 11330378,U A:11
+claim_chart,C3,Oticon 11696079,U A:11
+claim_chart,C4,GN 12462828,N L:9
+claim_chart,C4,Oticon 8976988,N L:10
+claim_chart,C4,Sivantos 11595770,N L:11
+claim_chart,C4,CN118173114,N L:12
+claim_chart,C4,Oticon 11330378,U A:11
+claim_chart,C4,Oticon 11696079,U A:11
+claim_chart,C1,Gibbs–Candès,U Q:7
+claim_chart,C1,Zhao,N Q:8
+claim_chart,C1,Wang,N Q:9
+claim_chart,C1,Ringenburg,N Q:10
+claim_chart,C1,MITHRA,N Q:11
+claim_chart,C1,Green,U Q:12
+claim_chart,C1,SAGE,U Q:12
+claim_chart,C2,Gibbs–Candès,U Q:7
+claim_chart,C2,Zhao,N Q:8
+claim_chart,C2,Wang,N Q:9
+claim_chart,C2,Ringenburg,N Q:10
+claim_chart,C2,MITHRA,N Q:11
+claim_chart,C2,Green,U Q:12
+claim_chart,C2,SAGE,U Q:12
+claim_chart,C3,Gibbs–Candès,U Q:7
+claim_chart,C3,Zhao,N Q:8
+claim_chart,C3,Wang,N Q:9
+claim_chart,C3,Ringenburg,N Q:10
+claim_chart,C3,MITHRA,N Q:11
+claim_chart,C3,Green,U Q:12
+claim_chart,C3,SAGE,U Q:12
+claim_chart,C4,Gibbs–Candès,U Q:7
+claim_chart,C4,Zhao,N Q:8
+claim_chart,C4,Wang,N Q:9
+claim_chart,C4,Ringenburg,N Q:10
+claim_chart,C4,MITHRA,N Q:11
+claim_chart,C4,Green,U Q:12
+claim_chart,C4,SAGE,U Q:12
+claim_chart,C1,Calver,N Rx:1571-1574
+claim_chart,C1,Huang,U A:8
+claim_chart,C1,Zhu,N Wx:233-237
+claim_chart,C1,Grigorian WACAS,U A:10
+claim_chart,C1,Grigorian AHS,U A:10
+claim_chart,C1,Elminshawi,N Dx:975-979
+claim_chart,C2,Calver,N Rx:1571-1574
+claim_chart,C2,Huang,U A:8
+claim_chart,C2,Zhu,N Wx:233-237
+claim_chart,C2,Grigorian WACAS,U A:10
+claim_chart,C2,Grigorian AHS,U A:10
+claim_chart,C2,Elminshawi,N Dx:975-979
+claim_chart,C3,Calver,N Rx:1571-1574
+claim_chart,C3,Huang,U A:8
+claim_chart,C3,Zhu,N Wx:233-237
+claim_chart,C3,Grigorian WACAS,U A:10
+claim_chart,C3,Grigorian AHS,U A:10
+claim_chart,C3,Elminshawi,N Dx:975-979
+claim_chart,C4,Calver,N Rx:1571-1574
+claim_chart,C4,Huang,U A:8
+claim_chart,C4,Zhu,N Wx:233-237
+claim_chart,C4,Grigorian WACAS,U A:10
+claim_chart,C4,Grigorian AHS,U A:10
+claim_chart,C4,Elminshawi,N Dx:975-979
+claim_chart,C1,BAE-Net,N P20:9
+claim_chart,C1,Gupta,N D:94
+claim_chart,C1,CAPS,N P29:169-178
+claim_chart,C1,MicroBlaze ABE,N P37:55-59
+claim_chart,C1,ATS-UNet,N P74:598-604
+claim_chart,C1,Phone BWE,N P72:71
+claim_chart,C2,BAE-Net,N P20:9
+claim_chart,C2,Gupta,N D:94
+claim_chart,C2,CAPS,N P29:169-178
+claim_chart,C2,MicroBlaze ABE,N P37:55-59
+claim_chart,C2,ATS-UNet,N P74:598-604
+claim_chart,C2,Phone BWE,N P72:71
+claim_chart,C3,BAE-Net,N P20:9
+claim_chart,C3,Gupta,N D:94
+claim_chart,C3,CAPS,N P29:169-178
+claim_chart,C3,MicroBlaze ABE,N P37:55-59
+claim_chart,C3,ATS-UNet,N P74:598-604
+claim_chart,C3,Phone BWE,N P72:71
+claim_chart,C4,BAE-Net,N P20:9
+claim_chart,C4,Gupta,N D:94
+claim_chart,C4,CAPS,N P29:169-178
+claim_chart,C4,MicroBlaze ABE,N P37:55-59
+claim_chart,C4,ATS-UNet,N P74:598-604
+claim_chart,C4,Phone BWE,N P72:71
+claim_chart,C1,AnyBand,N P16:19
+claim_chart,C1,Configurable EBEN,N P33:232
+claim_chart,C1,LavaSR,N P59:214
+claim_chart,C1,Streaming SR,N P60:195
+claim_chart,C1,Multi-stage,N P63:11
+claim_chart,C1,RiP,N P75:203
+claim_chart,C1,TRAMBA,N P84:398-411
+claim_chart,C2,AnyBand,U P16:19
+claim_chart,C2,Configurable EBEN,U P33:232
+claim_chart,C2,LavaSR,U P59:214
+claim_chart,C2,Streaming SR,U P60:195
+claim_chart,C2,Multi-stage,U P63:11
+claim_chart,C2,RiP,N P75:203
+claim_chart,C2,TRAMBA,N P84:398-411
+claim_chart,C3,AnyBand,U P16:19
+claim_chart,C3,Configurable EBEN,U P33:232
+claim_chart,C3,LavaSR,U P59:214
+claim_chart,C3,Streaming SR,U P60:195
+claim_chart,C3,Multi-stage,U P63:11
+claim_chart,C3,RiP,N P75:203
+claim_chart,C3,TRAMBA,N P84:398-411
+claim_chart,C4,AnyBand,N P16:19
+claim_chart,C4,Configurable EBEN,N P33:232
+claim_chart,C4,LavaSR,N P59:214
+claim_chart,C4,Streaming SR,N P60:195
+claim_chart,C4,Multi-stage,N P63:11
+claim_chart,C4,RiP,N P75:203
+claim_chart,C4,TRAMBA,N P84:398-411
+claim_chart,C1,Park,N P11:5
+claim_chart,C1,SoC,N P5:201
+claim_chart,C1,Wu–Chang,N P8:360
+claim_chart,C1,Low-SRAM,N P9:5
+claim_chart,C1,Zhou,U D:9
+claim_chart,C1,Skip-GRU,U D:10
+claim_chart,C1,U-Sparta,N P87:401-407
+claim_chart,C2,Park,N P11:5
+claim_chart,C2,SoC,N P5:201
+claim_chart,C2,Wu–Chang,N P8:360
+claim_chart,C2,Low-SRAM,N P9:5
+claim_chart,C2,Zhou,U D:9
+claim_chart,C2,Skip-GRU,U D:10
+claim_chart,C2,U-Sparta,N P87:401-407
+claim_chart,C3,Park,N P11:5
+claim_chart,C3,SoC,N P5:201
+claim_chart,C3,Wu–Chang,N P8:360
+claim_chart,C3,Low-SRAM,N P9:5
+claim_chart,C3,Zhou,U D:9
+claim_chart,C3,Skip-GRU,U D:10
+claim_chart,C3,U-Sparta,N P87:401-407
+claim_chart,C4,Park,N P11:5
+claim_chart,C4,SoC,N P5:201
+claim_chart,C4,Wu–Chang,N P8:360
+claim_chart,C4,Low-SRAM,N P9:5
+claim_chart,C4,Zhou,U D:9
+claim_chart,C4,Skip-GRU,U D:10
+claim_chart,C4,U-Sparta,N P87:401-407
+claim_chart,C1,NeuralAids,N P64:325-334
+claim_chart,C1,SmartHeaP,N P80:316
+claim_chart,C1,CSTRN,N P42:400-402
+claim_chart,C1,LSTM,N P43:206-218
+claim_chart,C1,Time-domain,N P46:823-831
+claim_chart,C1,Zephyr,N P90:503-510
+claim_chart,C1,SoundRecover2,U D:18
+claim_chart,C2,NeuralAids,N P64:325-334
+claim_chart,C2,SmartHeaP,N P80:316
+claim_chart,C2,CSTRN,N P42:400-402
+claim_chart,C2,LSTM,N P43:206-218
+claim_chart,C2,Time-domain,N P46:823-831
+claim_chart,C2,Zephyr,N P90:503-510
+claim_chart,C2,SoundRecover2,U D:18
+claim_chart,C3,NeuralAids,N P64:325-334
+claim_chart,C3,SmartHeaP,N P80:316
+claim_chart,C3,CSTRN,N P42:400-402
+claim_chart,C3,LSTM,N P43:206-218
+claim_chart,C3,Time-domain,N P46:823-831
+claim_chart,C3,Zephyr,N P90:503-510
+claim_chart,C3,SoundRecover2,U D:18
+claim_chart,C4,NeuralAids,N P64:325-334
+claim_chart,C4,SmartHeaP,N P80:316
+claim_chart,C4,CSTRN,N P42:400-402
+claim_chart,C4,LSTM,N P43:206-218
+claim_chart,C4,Time-domain,N P46:823-831
+claim_chart,C4,Zephyr,N P90:503-510
+claim_chart,C4,SoundRecover2,U D:18
+claim_chart,C1,I6-45,N V:26
+claim_chart,C1,I7-23,N V:14
+claim_chart,C1,I7-27,N V:26
+claim_chart,C1,I9-33,N V:14
+claim_chart,C1,I10-41,N V:14
+claim_chart,C1,I12-22,N V:18
+claim_chart,C2,I6-45,U V:26
+claim_chart,C2,I7-23,U V:14
+claim_chart,C2,I7-27,U V:26
+claim_chart,C2,I9-33,U V:14
+claim_chart,C2,I10-41,U V:14
+claim_chart,C2,I12-22,U V:18
+claim_chart,C3,I6-45,N V:26
+claim_chart,C3,I7-23,N V:14
+claim_chart,C3,I7-27,N V:26
+claim_chart,C3,I9-33,N V:14
+claim_chart,C3,I10-41,N V:14
+claim_chart,C3,I12-22,N V:18
+claim_chart,C4,I6-45,N V:26
+claim_chart,C4,I7-23,N V:14
+claim_chart,C4,I7-27,N V:26
+claim_chart,C4,I9-33,N V:14
+claim_chart,C4,I10-41,N V:14
+claim_chart,C4,I12-22,N V:18
+claim_chart,C1,I8-38,N V:15
+claim_chart,C1,I9-13,N V:17
+claim_chart,C1,I10-25,N V:15
+claim_chart,C1,I10-32,N V:16
+claim_chart,C1,I12-21,N V:15
+claim_chart,C1,I12-31,N V:16
+claim_chart,C1,I12-36,N V:16
+claim_chart,C2,I8-38,U V:15
+claim_chart,C2,I9-13,U V:17
+claim_chart,C2,I10-25,U V:15
+claim_chart,C2,I10-32,U V:16
+claim_chart,C2,I12-21,U V:15
+claim_chart,C2,I12-31,U V:16
+claim_chart,C2,I12-36,U V:16
+claim_chart,C3,I8-38,N V:15
+claim_chart,C3,I9-13,N V:17
+claim_chart,C3,I10-25,N V:15
+claim_chart,C3,I10-32,N V:16
+claim_chart,C3,I12-21,N V:15
+claim_chart,C3,I12-31,N V:16
+claim_chart,C3,I12-36,N V:16
+claim_chart,C4,I8-38,N V:15
+claim_chart,C4,I9-13,N V:17
+claim_chart,C4,I10-25,N V:15
+claim_chart,C4,I10-32,N V:16
+claim_chart,C4,I12-21,N V:15
+claim_chart,C4,I12-31,N V:16
+claim_chart,C4,I12-36,N V:16

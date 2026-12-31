@@ -1,0 +1,11 @@
+positions: 767488 blocks, frequency of each offset 0.985 to 1.018 of 1/32
+arm B always: excess 8.92 (9), longest run 31 (62), mean misses 341.0 +- 0.0 (bound 650.0)
+arm B onset : excess 8.66 (9), longest run 62 (62), mean misses 547.2 +- 2.1 (bound 650.0), misses in the first 16 s after the onset 308 (bound 310)
+arm B half  : excess 8.92 (9), longest run 14 (62), mean misses 345.3 +- 3.4 (bound 650.0)
+arm C always: excess 8.92 (9), longest run 31 (62), mean misses 341.0 +- 0.0 (bound 650.0)
+arm C onset : excess 2.72 (9), longest run 62 (62), mean misses 363.1 +- 2.0 (bound 650.0), misses in the first 16 s after the onset 122 (bound 124)
+arm C half  : excess 8.92 (9), longest run 15 (62), mean misses 342.2 +- 3.3 (bound 650.0)
+1 h: bound 0.797 %
+8 h: bound 0.763 %
+24 h: bound 0.762 %
+48 h: bound 0.764 %

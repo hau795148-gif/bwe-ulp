@@ -1,0 +1,198 @@
+== scan.py --self-test: PASS (0 s)
+plant_0.txt home path
+plant_1.txt host
+plant_10.txt IPv4 address
+plant_11.txt hardware file
+plant_12.txt hardware file
+plant_13.txt hardware file
+plant_14.txt at sign
+plant_15.txt home path
+plant_16.txt retired vocabulary
+plant_17.txt retired vocabulary
+plant_18.txt retired vocabulary
+plant_19.txt retired vocabulary
+plant_2.txt board identifier
+plant_20.txt retired vocabulary
+plant_21.txt retired vocabulary
+plant_22.txt retired vocabulary
+plant_23.txt retired vocabulary
+plant_24.txt retired vocabulary
+plant_25.txt retired vocabulary
+plant_26.txt retired vocabulary
+plant_27.txt retired vocabulary
+plant_28.txt retired vocabulary
+plant_29.txt retired vocabulary
+plant_3.txt account
+plant_30.txt retired vocabulary
+plant_31.txt retired vocabulary
+plant_32.txt retired vocabulary
+plant_33.txt board identifier
+plant_4.txt at sign
+plant_5.txt credential
+plant_6.txt hardware file
+plant_7.txt hardware statement
+plant_8.txt hardware statement
+plant_9.txt internal path
+Privacy controls detected 34 plants in 11 categories
+
+== scan.py: PASS (6 s)
+Privacy scan clean
+
+== verify.py: PASS (0 s)
+Integrity verified for 1208 sealed files
+
+== open/results/check.py: PASS (1 s)
+Hearing metrics: 44 of 44 cells equivalent within 0.01
+Largest mean change: HASPI 0.0012, HASQI 0.0003
+interpolation, N: ViSQOL 2.464, LSD 2.332, PESQ-WB 3.725
+interpolation, A: ViSQOL 2.880, LSD 2.446, PESQ-WB 4.014
+linear envelope, N: ViSQOL 2.963, LSD 1.502, PESQ-WB 3.296
+linear envelope, A: ViSQOL 3.448, LSD 1.302, PESQ-WB 3.601
+AP-BWE, N: ViSQOL 2.877, LSD 1.549, PESQ-WB 3.699
+AP-BWE, A: ViSQOL 3.127, LSD 1.254, PESQ-WB 3.895
+large, N: ViSQOL 3.100, LSD 1.093, PESQ-WB 3.238
+large, A: ViSQOL 3.594, LSD 1.167, PESQ-WB 3.606
+Large network minus linear envelope, N: +0.137 (0.075 to 0.199)
+Large network minus linear envelope, A: +0.147 (0.102 to 0.192)
+vmasr_N: ViSQOL 3.030, LSD 1.433, PESQ-WB 3.801, 31 speakers
+Large network minus VM-ASR, N: +0.070 (0.008 to 0.131)
+vmasr_A: ViSQOL 3.180, LSD 1.176, PESQ-WB 3.994, 64 speakers
+Large network minus VM-ASR, A: +0.414 (0.372 to 0.456)
+vmasr_V: ViSQOL 3.492, LSD 0.894, PESQ-WB 3.971, 18 speakers
+mdctgan_N: ViSQOL 3.077, LSD 1.390, PESQ-WB 3.203, 31 speakers
+mdctgan_A: ViSQOL 3.451, LSD 1.104, PESQ-WB 3.516, 64 speakers
+mdctgan_V: ViSQOL 2.818, LSD 1.005, PESQ-WB 3.531, 18 speakers
+nuwave2_N: ViSQOL 2.283, LSD 1.819, PESQ-WB 3.245, 31 speakers
+nuwave2_A: ViSQOL 2.699, LSD 1.510, PESQ-WB 3.227, 64 speakers
+nuwave2_V: ViSQOL 2.166, LSD 1.197, PESQ-WB 3.025, 18 speakers
+Telephone filter: large network 2.58 (loss 0.28), AP-BWE 2.44 (loss 0.73)
+
+== open/results/paper_numbers.py: PASS (0 s)
+Lowest rate of checks (%): 3.02
+Longest blind time (s): 0.31
+Bound on misses in one hour (%): 1.04
+F-D, 16 kHz: mW, saving to fixed, saving to complete band (%): (0.5, 12.3)
+F-D, 48 kHz: mW, saving to fixed, saving to complete band (%): (1.24, 23.1, 53.9)
+F-J, 16 kHz: mW, saving to fixed, saving to complete band (%): (0.35, 3.3)
+F-J, 48 kHz: mW, saving to fixed, saving to complete band (%): (0.91, 9.6, 33.3)
+Large network, predictor (uJ per hop): 5.18
+Large network, fixed (uJ per hop): 6.98
+Large network, last_observed (uJ per hop): 6.13
+Table II, fixed (%, large and small): (35, 14)
+Table II, fixed_static (%, large and small): (30, 11)
+Table II, last_observed (%, large and small): (18, 7)
+Worst miss rate, predictor (%): (0.64, 0.7)
+Worst miss rate, fixed_static (%): (0.76, 1.05)
+Live range without its lower limit (%): +17.8, -0.9
+One clock for all units (%): +9.7, +13.4
+SRAM macros in place of row-gated memories (%): +8.8, +6.1
+Parameters read in every step (%): +6.3, +2.3
+With divider (%): +3.3, +4.5
+Wide shared multipliers (%): +2.8, +1.5
+Program and listener pairs, pairs above the fixed cutoff: (2772, 17)
+Four Arm cores, net of idle (times): 141
+Loaded GPU, net of idle (times): 50
+One Arm core, net of idle (times): 135
+Complete band: one Arm core and GPU (times): (62, 23)
+Paper numbers recomputed
+
+== open/figures/check.py: PASS (0 s)
+F10.csv: 10 rows
+F12.csv: 37235 rows
+F13.csv: 170 rows
+F14.csv: 28 rows
+F15.csv: 1316 rows
+F16.csv: 19 rows
+F2.csv: 236 rows
+F3.csv: 135 rows
+F4.csv: 47324 rows
+F4_PER_CORE.csv.gz: 105668 rows
+F5.csv: 222 rows
+F7.csv: 441 rows
+S10.csv: 41 rows
+S4.csv: 240 rows
+S5.csv: 60 rows
+S6.csv: 5772 rows
+S7.csv: 118 rows
+F1.csv: 3509 rows
+F11.csv: 3046 rows
+F6.csv: 2403 rows
+F8.csv: 31931 rows
+F9.csv: 44 rows
+S1.csv: 16 rows
+S2.csv: 3966 rows
+S3.csv: 320 rows
+S8.csv: 18 rows
+S9.csv: 264 rows
+
+== open/figures/check_paper.py: PASS (0 s)
+Paper data inventory verified for 31 datasets
+
+== open/energy/check.py: PASS (1 s)
+62 ablation rows, 18 comparison rows, and synthetic rail mean 2 W
+Board board_B: six paired estimates and both intervals reproduced
+Board board_A: six paired estimates and both intervals reproduced
+
+== open/programs/check.py: PASS (0 s)
+Image digests match for 252 programs at both rates
+
+== open/policy/check.py: PASS (1 s)
+Synthetic margin boundary cases checked at 897, 1023, 1024
+Exact integer reference: predictor.expected.json
+Exact integer reference: detector16.expected.json
+Exact integer reference: detector48.expected.json
+
+== open/reference/model_check.py: PASS (1 s)
+16000 F-D 800 exact PCM samples
+16000 F-J 800 exact PCM samples
+48000 F-D 2400 exact PCM samples
+48000 F-J 2400 exact PCM samples
+
+== open/poison/check.py: PASS (4 s)
+16000 F-D K=40 live taint contained and 0 LSB with poisoning
+16000 F-D K=52 live taint contained and 0 LSB with poisoning
+16000 F-D K=64 live taint contained and 0 LSB with poisoning
+16000 F-J K=40 live taint contained and 0 LSB with poisoning
+16000 F-J K=52 live taint contained and 0 LSB with poisoning
+16000 F-J K=64 live taint contained and 0 LSB with poisoning
+48000 F-D K=85 live taint contained and 0 LSB with poisoning
+48000 F-D K=128 live taint contained and 0 LSB with poisoning
+48000 F-D K=256 live taint contained and 0 LSB with poisoning
+48000 F-J K=85 live taint contained and 0 LSB with poisoning
+48000 F-J K=128 live taint contained and 0 LSB with poisoning
+48000 F-J K=256 live taint contained and 0 LSB with poisoning
+
+== open/theorems/check.py: PASS (45 s)
+Exact receipt: price.py
+Exact receipt: thm41.py
+Exact receipt: thm42.py
+Exact receipt: thm43.py block after
+Exact receipt: thm43.py block always
+Exact receipt: thm43.py floor after
+Exact receipt: thm43.py floor always
+Exact receipt: thm43.py floor dodge
+Exact receipt: thm43.py floor half
+Exact receipt: thm43.py floor low
+Exact receipt: thm43.py floor onset
+
+== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (2 s)
+Prepared 20 clips with exact SHA256
+
+== open/benchmarks/cpu/check.py --pcm prepared: PASS (7 s)
+CPU stream: 24 fixture outputs at 0 LSB
+
+== open/benchmarks/gpu/check.py prepared: PASS (56 s)
+GPU-kernel host emulation: 80 complete clips at 0 LSB
+
+== open/benchmarks/check.py --pcm prepared: PASS (127 s)
+Baseline tables: 70 aggregate rows, 8 GPU rows, 160 Arm host parity rows
+o3 16000 F-D: 20 exact outputs
+o3 16000 F-J: 20 exact outputs
+o3 48000 F-D: 20 exact outputs
+o3 48000 F-J: 20 exact outputs
+san 16000 F-D: 20 exact outputs
+san 16000 F-J: 20 exact outputs
+san 48000 F-D: 20 exact outputs
+san 48000 F-J: 20 exact outputs
+
+All checks passed

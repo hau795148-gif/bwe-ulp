@@ -1,0 +1,2 @@
+coin rate 0.02348 (3/128 = 0.02344)
+floor dodge : excess 8.92 (9), longest run 62 (62), probe rate 0.0309, misses 444.6 +- 6.0 = 0.93 %, bound 858.1
