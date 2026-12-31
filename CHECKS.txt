@@ -39,7 +39,7 @@ Privacy controls detected 34 plants in 11 categories
 Privacy scan clean
 
 == verify.py: PASS (0 s)
-Integrity verified for 1215 sealed files
+Integrity verified for 1217 sealed files
 
 == open/results/check.py: PASS (1 s)
 Hearing metrics: 44 of 44 cells equivalent within 0.01
@@ -71,31 +71,36 @@ Telephone filter: large network 2.58 (loss 0.28), AP-BWE 2.44 (loss 0.73)
 Lowest rate of checks (%): 3.02
 Longest blind time (s): 0.31
 Bound on misses in one hour (%, rounded up): 1.05
-F-D, 16 kHz: mW, saving to fixed, saving to complete band (%): (0.5, 12.3)
-F-D, 48 kHz: mW, saving to fixed, saving to complete band (%): (1.24, 23.1, 53.9)
-F-J, 16 kHz: mW, saving to fixed, saving to complete band (%): (0.35, 3.3)
-F-J, 48 kHz: mW, saving to fixed, saving to complete band (%): (0.91, 9.6, 33.3)
-Large network, predictor (uJ per hop): 5.18
-Large network, fixed (uJ per hop): 6.98
-Large network, last_observed (uJ per hop): 6.13
-Table IV, fixed (%, large and small): (35, 14)
-Table IV, fixed_static (%, large and small): (30, 11)
-Table IV, last_observed (%, large and small): (18, 7)
-Worst miss rate, predictor (%): (0.64, 0.7)
-Worst miss rate, fixed_static (%): (0.76, 1.05)
+F-D, 16000 Hz: uW, saving to fixed, saving to complete band (%): (498, 12.5)
+F-J, 16000 Hz: uW, saving to fixed, saving to complete band (%): (350, 2.9)
+F-D, 48000 Hz: uW, saving to fixed, saving to complete band (%): (1255, 22.4, 53.4)
+F-J, 48000 Hz: uW, saving to fixed, saving to complete band (%): (913, 9.4, 33.2)
+Large network, 48 kHz, least and largest saving of a listener (%): (6, 34)
+Large network, predictor (uJ per hop): 5.23
+Large network, fixed (uJ per hop): 6.97
+Large network, last_observed (uJ per hop): 6.18
+Table IV, fixed (%, large and small): (33, 14)
+Table IV, fixed_static (%, large and small): (29, 11)
+Table IV, last_observed (%, large and small): (18, 6)
+Worst miss rate, predictor (%): (0.56, 1.12)
+Worst miss rate, fixed_static (%): (0.15, 0.6)
+Predictor of another listener, initial checks only, misses (%): (59, 87.8)
+Longest sequence of misses (hops): 1013
+Complete policy, worst misses (%) and longest sequence (hops): (1.8, 62)
+Large network, 48 kHz, saving at an equal mean miss rate (%): 21
 Live range without its lower limit (%): +17.8, -0.9
 One clock for all units (%): +9.7, +13.4
 SRAM macros in place of row-gated memories (%): +8.8, +6.1
 Parameters read in every step (%): +6.3, +2.3
 With divider (%): +3.3, +4.5
 Wide shared multipliers (%): +2.8, +1.5
-Program and listener pairs, pairs above the fixed cutoff: (2772, 17)
-Four Arm cores, net of idle (times): 141
+Program and listener pairs, pairs above the fixed cutoff: (2772, 20)
+Four Arm cores, net of idle (times): 139
 Loaded GPU, net of idle (times): 50
-One Arm core, net of idle (times): 135
+One Arm core, net of idle (times): 134
 Complete band: one Arm core and GPU (times): (62, 23)
-This work 16 kHz: 31.4 nJ per output sample, 6.8 nJ at 28 nm, 1.16 mm2 at 28 nm
-This work 48 kHz: 25.9 nJ per output sample, 5.6 nJ at 28 nm, 1.78 mm2 at 28 nm
+This work 16 kHz: 31.1 nJ per output sample, 6.7 nJ at 28 nm, 1.16 mm2 at 28 nm
+This work 48 kHz: 26.1 nJ per output sample, 5.6 nJ at 28 nm, 1.78 mm2 at 28 nm
 JSSC'20: 135.6 nJ per output sample, 94.9 nJ at 28 nm, 2.06 mm2 at 28 nm
 TCAS-I'20: 93.8 nJ per output sample, 65.6 nJ at 28 nm, 0.15 mm2 at 28 nm
 OJCAS '24: 1010.0 nJ per output sample, 707.0 nJ at 28 nm, 0.18 mm2 at 28 nm
@@ -129,41 +134,38 @@ This work, small network, Spanish: LSD 1.086, ViSQOL 3.515
 15 pairs of scores recomputed; 3 pairs on VCTK (both networks and AP-BWE) are given as values only
 
 == open/figures/check.py: PASS (0 s)
-F10.csv: 10 rows
 F12.csv: 37235 rows
 F13.csv: 170 rows
 F14.csv: 28 rows
 F15.csv: 1316 rows
-F16.csv: 19 rows
 F2.csv: 236 rows
 F3.csv: 135 rows
 F4.csv: 47324 rows
 F4_PER_CORE.csv.gz: 105668 rows
-F5.csv: 222 rows
 F7.csv: 441 rows
 S10.csv: 41 rows
 S4.csv: 240 rows
 S5.csv: 60 rows
 S6.csv: 5772 rows
 S7.csv: 118 rows
-F1.csv: 3509 rows
-F11.csv: 3046 rows
 F6.csv: 2403 rows
 F8.csv: 31931 rows
-F9.csv: 44 rows
-S1.csv: 16 rows
-S2.csv: 3966 rows
 S3.csv: 320 rows
 S8.csv: 18 rows
-S9.csv: 264 rows
 
 == open/figures/check_paper.py: PASS (0 s)
 Paper data inventory verified for 31 datasets
 
 == open/energy/check.py: PASS (0 s)
-62 ablation rows and synthetic rail mean 2 W
+Synthetic rail mean 2 W
 Board board_B: six paired estimates and both intervals reproduced
 Board board_A: six paired estimates and both intervals reproduced
+
+== open/energy/listeners.py: PASS (0 s)
+Energy of 132 combinations derived from the cutoffs, largest difference 1.3e-15 uJ
+
+== open/reference/release_weights.py: PASS (0 s)
+Weights and descriptors of both networks at both rates are those of the paper
 
 == open/programs/check.py: PASS (0 s)
 Image digests match for 252 programs at both rates
@@ -223,7 +225,7 @@ Exact receipt: thm43.py floor half
 Exact receipt: thm43.py floor low
 Exact receipt: thm43.py floor onset
 
-== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (1 s)
+== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (3 s)
 Prepared 20 clips with exact SHA256
 
 == open/benchmarks/cpu/check.py --pcm prepared: PASS (6 s)
@@ -232,7 +234,7 @@ CPU stream: 24 fixture outputs at 0 LSB
 == open/benchmarks/gpu/check.py prepared: PASS (53 s)
 GPU-kernel host emulation: 80 complete clips at 0 LSB
 
-== open/benchmarks/check.py --pcm prepared: PASS (121 s)
+== open/benchmarks/check.py --pcm prepared: PASS (120 s)
 Baseline tables: 70 aggregate rows, 8 GPU rows, 160 Arm host parity rows
 o3 16000 F-D: 20 exact outputs
 o3 16000 F-J: 20 exact outputs

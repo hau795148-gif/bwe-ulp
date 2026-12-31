@@ -1,15 +1,15 @@
 file,what_it_shows,source_receipt_sha256,receipt_kind
 b.json,"Board pairing, job counts, dropped slots and late programs",268772435aea83cfc3f4c4b37beb44eb688d328641d050f48ae4f5239f93e09c,source snapshot SHA256
-d.json,"Hold-out, interval, spectral and block summaries",d443e2232e266fd50cc812993f90a7ff901a9026143ff3f48e233911e25e2865,source snapshot SHA256
-e.json,"Listener, hop trace, energy, slack and physical summaries",62487d154dc2c0376b5a598c45eebced94f5ce472a3c7d81eae8efa16dead3df,source snapshot SHA256
-f.json,"Memory, operation counts, adaptive cutoff, quality and latency",6d0a4b02d6dfc2d9947f6df56ef7a11df0c26ab7b7f1e5e8eb7c67605d6628b2,source snapshot SHA256
+d.json,"Hold-out, interval, spectral and block summaries",dc63ec0890378acf9899baa5c1bf68f4afa1bf65956f1805f6ab6efedf26a0b9,source snapshot SHA256
+e.json,"Listener, hop trace, energy, slack and physical summaries",d8465724933d4eae04c0367ec92f81e3e14ae5d671e1fabaa24314012bb11f96,source snapshot SHA256
+f.json,"Memory, operation counts, adaptive cutoff, quality and latency",71464aa644e841624e3db4c2c3e6b4d2d8dd6c819dde5a479108fde3fd20978f,source snapshot SHA256
 gpu_rows.json,GPU baseline display values,809276cf4c6148c6b0e09ffc2ec53154ca1122b5e02d28501a853ec654d35a74,source snapshot SHA256
 hop.json,"Ordinary, probe and forced-probe enable spans and cycle counts",e1bcf962542c25834cd4b9bdab058a8f9235f433bec99f4eb45f02d8e8a53ab8,source snapshot SHA256
 ledger.json,"Circuit ablation on the corrected power count, design generations on the earlier count",603ddb9edacbdb32b117a6a260cd753521f7cbabe5bd3e14d2b56e427fecdba7,result table SHA256
 m.json,Memory categories and capacities,29491e7bd46c163b554f754eeeabb02490a2fa7a7da9bab7bb7857da09cdd897,source snapshot SHA256
-plat.json,Platform figures by rate and program,8c4c0982ee9a7c60f03edcf01fe4e8dd4c5acbd86589cce95d2e6ad0b4fea0bd,source snapshot SHA256
-pol.json,Policy comparison summaries,9d86f762bf4e064e134d1404ade5a5a7cf5624208aa47fce6a0dc18a45612905,source snapshot SHA256
-polmap.json,"Policy miss, run-length and energy maps",0854a7008ef95e1ef92d22fba79997ca90d11859a777de63a15131cf7ebb443c,source snapshot SHA256
+plat.json,Platform figures by rate and program,fde722901b4f9031a6d6d6ebec8673d926b232265b90c0db6d1e012fdfc09bcb,source snapshot SHA256
+pol.json,Policy comparison summaries,4f25219d2ead0e4d7bd0d624eb79f080bb3612461ad8f313ded07555eb60cd97,source snapshot SHA256
+polmap.json,"Policy miss, run-length and energy maps",a960177719652eedd3a6ce3a00040b078ee94355d3174713d5126d544b7b1e0f,source snapshot SHA256
 t.json,"Probe trace, bounds, operation counts and layer spans",b65646371f61646f5a2dd9eb4e73e325e4e47e54b742d45749f0ced599237d8c,source snapshot SHA256
 tel.json,Telephone input and matched energy comparisons,005f11965d7415cb89156714884e75cf321b6aac329b1a8c0a6d2b7cd614cf42,source snapshot SHA256
 changed_input_parity.csv,Exact PCM comparison by clip and condition,02dd38630dddbe4866bacf0b4623e2fcba594b16d3fb2b911f017884def8a8db,results seal SHA256

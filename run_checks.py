@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent
 CHECKS = [
     ("scan.py", "--self-test"), ("scan.py",), ("verify.py",),
     ("open/results/check.py",), ("open/results/paper_numbers.py",), ("open/results/network_size.py",), ("open/results/networks.py",),
-    ("open/figures/check.py",), ("open/figures/check_paper.py",), ("open/energy/check.py",),
+    ("open/figures/check.py",), ("open/figures/check_paper.py",), ("open/energy/check.py",), ("open/energy/listeners.py",), ("open/reference/release_weights.py",),
     ("open/programs/check.py",), ("open/policy/check.py",), ("open/reference/model_check.py",),
     ("open/poison/check.py",), ("open/theorems/finite_bound.py",), ("open/theorems/energy_bound.py",), ("open/theorems/check.py",),
 ]

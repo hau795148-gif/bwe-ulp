@@ -30,27 +30,52 @@ bound = 100 * (1 - draw) / draw * (checks / 128 + 9) / hops
 show("Bound on misses in one hour (%, rounded up)", math.ceil(100 * bound) / 100, 1.05)
 
 # Energy per hop with glitches and metal fill: policy, safe fixed cutoff, complete band
-spec = json.loads((paper / "d.json").read_text())["spec"]
-printed = {"F-D": ((0.50, 12.3), (1.24, 23.1, 53.9)), "F-J": ((0.35, 3.3), (0.91, 9.6, 33.3))}
-for program, (at16, at48) in printed.items():
-    for text, target, rate in zip(spec[f"{program} corrected"], (at16, at48), (16, 48)):
-        policy, fixed, full = (float(x) for x in text.split("(")[0].split("/"))
-        found = (round(policy / 5, 2), round(100 * (1 - policy / fixed), 1), round(100 * (1 - policy / full), 1))
-        show(f"{program}, {rate} kHz: mW, saving to fixed, saving to complete band (%)", found[:len(target)], target)
+listeners = table(root / "weights_and_fits/energy/listeners.csv")
+mean_energy = {}
+for r in listeners:
+    mean_energy.setdefault((r["rate_hz"], r["program"], r["mode"]), []).append(float(r["energy_uJ"]))
+assert all(len(v) == 11 for v in mean_energy.values())
+mean_energy = {k: sum(v) / 11 for k, v in mean_energy.items()}
+printed = {("16000", "F-D"): (498, 12.5), ("16000", "F-J"): (350, 2.9),
+           ("48000", "F-D"): (1255, 22.4, 53.4), ("48000", "F-J"): (913, 9.4, 33.2)}
+for (rate, program), target in printed.items():
+    policy, fixed, full = (mean_energy[rate, program, mode] for mode in ("policy", "fixed", "complete"))
+    found = (round(200 * policy), round(100 * (1 - policy / fixed), 1), round(100 * (1 - policy / full), 1))
+    show(f"{program}, {rate} Hz: uW, saving to fixed, saving to complete band (%)", found[:len(target)], target)
+own = mean_energy["48000", "F-D", "policy"] / 5  # mW, also mJ per second of audio
+saving = [100 * (1 - float(a["energy_uJ"]) / float(b["energy_uJ"])) for a in listeners for b in listeners
+          if a["rate_hz"] == b["rate_hz"] == "48000" and a["program"] == b["program"] == "F-D"
+          and a["listener"] == b["listener"] and (a["mode"], b["mode"]) == ("policy", "fixed")]
+show("Large network, 48 kHz, least and largest saving of a listener (%)", (round(min(saving)), round(max(saving))), (6, 34))
 
 # Policies at 48 kHz, wires only
 policies = {(r["rate_kHz"], r["program"], r["arm"]): r for r in table(root / "weights_and_fits/policy/A.csv")
             if r["listener"] == "mean" and r["cutoffs"] == "14" and r["chance_per128"] in ("0", "3")
             and r["forced_gap_hops"] in ("62", "none")}
 energy = {key: float(r["energy_uJ_hop"]) for key, r in policies.items()}
-for arm, target in (("predictor", 5.18), ("fixed", 6.98), ("last_observed", 6.13)):
+for arm, target in (("predictor", 5.23), ("fixed", 6.97), ("last_observed", 6.18)):
     show(f"Large network, {arm} (uJ per hop)", round(energy["48", "FD", arm], 2), target)
-for arm, target in (("fixed", (35, 14)), ("fixed_static", (30, 11)), ("last_observed", (18, 7))):
+for arm, target in (("fixed", (33, 14)), ("fixed_static", (29, 11)), ("last_observed", (18, 6))):
     found = tuple(round(100 * (energy["48", p, arm] / energy["48", p, "predictor"] - 1)) for p in ("FD", "FJ"))
     show(f"Table IV, {arm} (%, large and small)", found, target)
-for arm, target in (("predictor", (0.64, 0.70)), ("fixed_static", (0.76, 1.05))):
+for arm, target in (("predictor", (0.56, 1.12)), ("fixed_static", (0.15, 0.60))):
     worst = [float(policies[r, p, arm]["worst_cell_pct"]) for r in ("16", "48") for p in ("FD", "FJ")]
     show(f"Worst miss rate, {arm} (%)", (round(min(worst), 2), round(max(worst), 2)), target)
+
+wrong = [r for r in table(root / "weights_and_fits/policy/C.csv") if r["arm"] == "wrong_N5"]
+initial = [r for r in wrong if r["chance_per128"] == "0" and r["forced_gap_hops"] == "none"]
+complete = [r for r in wrong if r["release_point"] == "1"]
+worst = [float(r["worst_cell_pct"]) for r in initial]
+show("Predictor of another listener, initial checks only, misses (%)", (round(min(worst)), round(max(worst), 1)), (59, 87.8))
+show("Longest sequence of misses (hops)", max(int(r["longest_run_hops"]) for r in initial), 1013)
+show("Complete policy, worst misses (%) and longest sequence (hops)",
+     (round(max(float(r["worst_cell_pct"]) for r in complete), 1), max(int(r["longest_run_hops"]) for r in complete)), (1.8, 62))
+
+# Fixed cutoffs chosen in hindsight with at most the mean miss rate of the policy
+same = [r for r in table(root / "weights_and_fits/policy/equal_miss.csv") if (r["kHz"], r["network"]) == ("48", "FD")]
+assert len(same) == 11 and all(float(r["fixed_pct"]) <= float(r["policy_pct"]) < float(r["lower_pct"]) for r in same)
+show("Large network, 48 kHz, saving at an equal mean miss rate (%)",
+     round(100 * (1 - sum(float(r["policy_uJ"]) for r in same) / sum(float(r["fixed_uJ"]) for r in same))), 21)
 
 # Circuit mechanisms, each replaced alone
 circuit = table(root / "open/energy/ablation_circuit.csv")
@@ -68,20 +93,19 @@ for design, target in printed.items():
     print(f"{design} (%): {change[0]:+.1f}, {change[1]:+.1f}")
 
 # Program family at 48 kHz
-family = table(root / "weights_and_fits/figures/F11.csv")
-cells = [r for r in family if r["panel"] == "per_listener"]
-worse = sum(float(r["policy_uJ"] or r["adaptive_uJ"]) > float(r["robust_uJ"]) * (1 + 1e-9) for r in cells)
-show("Program and listener pairs, pairs above the fixed cutoff", (len(cells), worse), (2772, 17))
+cells = table(root / "weights_and_fits/energy/programs_48kHz.csv")
+worse = sum(float(r["policy_uJ"]) > float(r["fixed_uJ"]) * (1 + 1e-9) for r in cells)
+show("Program and listener pairs, pairs above the fixed cutoff", (len(cells), worse), (2772, 20))
 
 # Other platforms at 48 kHz, millijoules per second of audio
 platform = json.loads((paper / "plat.json").read_text())["F-D48000"]
-own, full = platform["chip"][0], platform["full"][0]
-show("Four Arm cores, net of idle (times)", round(platform["arm"][1] / own), 141)
+full = platform["full"][0]
+show("Four Arm cores, net of idle (times)", round(platform["arm"][1] / own), 139)
 show("Loaded GPU, net of idle (times)", round(platform["gpuN"][1] / own), 50)
 single = [r for r in table(root / "open/benchmarks/results.csv") if r["model"] == "F-D" and r["rate"] == "48000"
           and r["platform"] == "KR260 Arm AArch64" and r["threads"] == "1"]
 print(f"One Arm core, net of idle (times): {1000 * float(single[0]['J_per_s_audio_net']) / own:.0f}")
-assert len(single) == 1 and round(1000 * float(single[0]["J_per_s_audio_net"]) / own) == 135
+assert len(single) == 1 and round(1000 * float(single[0]["J_per_s_audio_net"]) / own) == 134
 show("Complete band: one Arm core and GPU (times)",
      (int(1000 * float(single[0]["J_per_s_audio_net"]) / full), round(platform["gpuN"][1] / full)), (62, 23))
 # Table VI: energy per output sample and the projections to 28 nm (energy linear, area quadratic in the node)
@@ -99,7 +123,7 @@ for r in table(root / "open/energy/processors.csv"):
     if r["Energy_per_sample_nJ"]:
         power, spread = float(r["Power_mW"]), half(r["Power_mW"])
         if r["work"].startswith("This work"):  # unrounded value of the large network
-            power = float(spec["F-D corrected"][r["work"] == "This work 48 kHz"].split("/")[0]) / 5
+            power = mean_energy[r["work"][10:12] + "000", "F-D", "policy"] / 5
             assert abs(power - float(r["Power_mW"])) <= spread
             spread = 0
         rate = float(r["Audio_rate_kHz"])

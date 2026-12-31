@@ -1,8 +1,8 @@
 # Compute Only What Is Heard: reproducibility package
 
 This package accompanies the paper "Compute Only What Is Heard: A
-Listener-Adaptive Speech Bandwidth-Extension Processor With Provably Minimal
-Self-Checking". It lets a reader recompute the main numbers of the paper
+Listener-Adaptive Speech Bandwidth-Extension Processor With Self-Checking at a
+Provably Minimum Rate". It lets a reader recompute the main numbers of the paper
 without our hardware, and it contains
 
 - the bit-exact integer reference of both networks in C, for 16- and 48-kHz output,
@@ -56,12 +56,14 @@ The file `CHECKS.txt` holds the output of our own complete run.
 | Lowest rate of checks 3.02%, blind time 0.31 s, mean miss rate of at most 1.05% in one hour (Theorems 3 and 4) | `open/results/paper_numbers.py` |
 | Bound on misses, 45.0% against 0.93% for a sound that reacts to the checks (Theorem 4) | `open/theorems/check.py` |
 | Integer predictor and detector | `open/policy/check.py` |
-| 0.50 and 1.24 mW, 53.9% below the complete band, 23.1% below the fixed cutoff | `open/results/paper_numbers.py`: from the summed energies, L3 |
-| Policies compared at 48 kHz, 5.18, 6.98 and 6.13 uJ per hop, worst miss rates | `open/results/paper_numbers.py` |
+| 0.50 and 1.25 mW, 53.4% below the complete band, 22.4% below the fixed cutoff | `open/energy/listeners.py`: from the selected cutoffs and the energy per cutoff, L3; `open/results/paper_numbers.py` |
+| All values belong to one set of weights | `WEIGHTS.sha256`, `open/reference/release_weights.py` |
+| 21% saving against fixed cutoffs chosen in hindsight with at most the same mean miss rate | `open/results/paper_numbers.py`, `weights_and_fits/policy/equal_miss.csv` |
+| Policies compared at 48 kHz, 5.23, 6.97 and 6.18 uJ per hop, worst miss rates | `open/results/paper_numbers.py` |
 | Contribution of each circuit mechanism (Table IV) | `open/results/paper_numbers.py`, data in `open/energy/ablation_circuit.csv` |
-| 252 programs, 17 of 2,772 pairs above the fixed cutoff | `open/results/paper_numbers.py`, `open/programs/check.py` |
+| 252 programs, 20 of 2,772 pairs above the fixed cutoff | `open/results/paper_numbers.py`, `open/programs/check.py` |
 | Arm, GPU and CPU run the same model bit for bit | `open/benchmarks/` (with the VCTK file) |
-| Energy ratios of 135, 141 and 50 times to Arm and GPU | `open/results/paper_numbers.py` |
+| Energy ratios of 134, 139 and 50 times to Arm and GPU | `open/results/paper_numbers.py` |
 | ViSQOL gain of 0.137 and 0.147 on two unseen corpora, 1,008 clips, 95 speakers | `open/results/check.py`: from per-clip scores |
 | Scores of AP-BWE, VM-ASR, mdctGAN and NU-Wave 2, telephone filter | `open/results/check.py`: from per-clip scores |
 | Weights and operations of both networks at 48 kHz (Table V) | `open/results/network_size.py`: from the descriptors |
@@ -87,6 +89,9 @@ repeated with this package.
   `prior_policy` and `block_probe_policy` are earlier versions, kept as history.
 - Corpus `N` is Nigerian English, `A` Latin American Spanish, `V` VCTK, and
   `S` English dialects of the British Isles, used during development.
+- Sounds in the policy tables: `clean` speech, `n20`, `n10`, `n5` recorded noise and `w20`, `w10` white noise at
+  that signal-to-noise ratio in dB, `b10` babble at 10 dB, `mus` music, `rev` reverberation, `tel` telephone band,
+  `m12`, `m24` speech 12 and 24 dB lower.
 - `L3` means a model or an estimate, `L4` a simulation or a host test, `L5+`
   data from a layout, and `L12` a measurement on an FPGA board.
 

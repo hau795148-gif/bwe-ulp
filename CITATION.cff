@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this package, please cite the paper and the package."
 type: software
-title: "Reproducibility package for: Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Provably Minimal Self-Checking"
+title: "Reproducibility package for: Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Self-Checking at a Provably Minimum Rate"
 version: "1.0"
 license:
   - Apache-2.0
@@ -19,7 +19,7 @@ authors:
     given-names: "Shanq-Jang"
 preferred-citation:
   type: unpublished
-  title: "Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Provably Minimal Self-Checking"
+  title: "Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Self-Checking at a Provably Minimum Rate"
   authors:
     - family-names: "Huynh"
       given-names: "Long Hau"

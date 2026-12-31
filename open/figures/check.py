@@ -8,7 +8,7 @@ study_tables = open_tables.parents[1] / "weights_and_fits/figures"
 tables = sorted(path for folder in (open_tables, study_tables)
                 for pattern in ("*.csv", "*.csv.gz") for path in folder.glob(pattern))
 assert len({path.name for path in tables}) == len(tables)
-assert len(tables) == 27
+assert len(tables) == 18
 for path in tables:
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", newline="") as stream:
