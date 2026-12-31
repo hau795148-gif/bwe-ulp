@@ -35,11 +35,11 @@ plant_8.txt hardware statement
 plant_9.txt internal path
 Privacy controls detected 34 plants in 11 categories
 
-== scan.py: PASS (6 s)
+== scan.py: PASS (5 s)
 Privacy scan clean
 
 == verify.py: PASS (0 s)
-Integrity verified for 1208 sealed files
+Integrity verified for 1215 sealed files
 
 == open/results/check.py: PASS (1 s)
 Hearing metrics: 44 of 44 cells equivalent within 0.01
@@ -70,7 +70,7 @@ Telephone filter: large network 2.58 (loss 0.28), AP-BWE 2.44 (loss 0.73)
 == open/results/paper_numbers.py: PASS (0 s)
 Lowest rate of checks (%): 3.02
 Longest blind time (s): 0.31
-Bound on misses in one hour (%): 1.04
+Bound on misses in one hour (%, rounded up): 1.05
 F-D, 16 kHz: mW, saving to fixed, saving to complete band (%): (0.5, 12.3)
 F-D, 48 kHz: mW, saving to fixed, saving to complete band (%): (1.24, 23.1, 53.9)
 F-J, 16 kHz: mW, saving to fixed, saving to complete band (%): (0.35, 3.3)
@@ -78,9 +78,9 @@ F-J, 48 kHz: mW, saving to fixed, saving to complete band (%): (0.91, 9.6, 33.3)
 Large network, predictor (uJ per hop): 5.18
 Large network, fixed (uJ per hop): 6.98
 Large network, last_observed (uJ per hop): 6.13
-Table II, fixed (%, large and small): (35, 14)
-Table II, fixed_static (%, large and small): (30, 11)
-Table II, last_observed (%, large and small): (18, 7)
+Table IV, fixed (%, large and small): (35, 14)
+Table IV, fixed_static (%, large and small): (30, 11)
+Table IV, last_observed (%, large and small): (18, 7)
 Worst miss rate, predictor (%): (0.64, 0.7)
 Worst miss rate, fixed_static (%): (0.76, 1.05)
 Live range without its lower limit (%): +17.8, -0.9
@@ -94,7 +94,39 @@ Four Arm cores, net of idle (times): 141
 Loaded GPU, net of idle (times): 50
 One Arm core, net of idle (times): 135
 Complete band: one Arm core and GPU (times): (62, 23)
+This work 16 kHz: 31.4 nJ per output sample, 6.8 nJ at 28 nm, 1.16 mm2 at 28 nm
+This work 48 kHz: 25.9 nJ per output sample, 5.6 nJ at 28 nm, 1.78 mm2 at 28 nm
+JSSC'20: 135.6 nJ per output sample, 94.9 nJ at 28 nm, 2.06 mm2 at 28 nm
+TCAS-I'20: 93.8 nJ per output sample, 65.6 nJ at 28 nm, 0.15 mm2 at 28 nm
+OJCAS '24: 1010.0 nJ per output sample, 707.0 nJ at 28 nm, 0.18 mm2 at 28 nm
+JSSC'25: 46.2 nJ per output sample, 46.2 nJ at 28 nm, 0.81 mm2 at 28 nm
+TBCAS '25: 90.6 nJ per output sample, 115.3 nJ at 28 nm, 11.92 mm2 at 28 nm
+TCAS-II'26: 60.6 nJ per output sample, 26.1 nJ at 28 nm, 0.93 mm2 at 28 nm
+ESL'26: 787.5 nJ per output sample, 551.2 nJ at 28 nm, 0.35 mm2 at 28 nm
+Energy at 28 nm, next entry over ours (times, rounded down): 2.4
 Paper numbers recomputed
+
+== open/results/network_size.py: PASS (0 s)
+F-D: 3492 weights, 194976 operations per hop, 0.039 G per second (complete network)
+F-J: 1744 weights, 32672 operations per hop, 0.0065 G per second (complete network)
+
+== open/results/networks.py: PASS (0 s)
+NU-Wave 2, VCTK_run_here: LSD 1.197, ViSQOL 2.166
+NU-Wave 2, English: LSD 1.819, ViSQOL 2.283
+NU-Wave 2, Spanish: LSD 1.510, ViSQOL 2.699
+mdctGAN, VCTK_run_here: LSD 1.005, ViSQOL 2.818
+mdctGAN, English: LSD 1.390, ViSQOL 3.077
+mdctGAN, Spanish: LSD 1.104, ViSQOL 3.451
+AP-BWE, English: LSD 1.549, ViSQOL 2.877
+AP-BWE, Spanish: LSD 1.254, ViSQOL 3.127
+VM-ASR, VCTK_run_here: LSD 0.894, ViSQOL 3.492
+VM-ASR, English: LSD 1.433, ViSQOL 3.030
+VM-ASR, Spanish: LSD 1.176, ViSQOL 3.180
+This work, large network, English: LSD 1.093, ViSQOL 3.100
+This work, large network, Spanish: LSD 1.167, ViSQOL 3.594
+This work, small network, English: LSD 1.211, ViSQOL 2.980
+This work, small network, Spanish: LSD 1.086, ViSQOL 3.515
+15 pairs of scores recomputed; 3 pairs on VCTK (both networks and AP-BWE) are given as values only
 
 == open/figures/check.py: PASS (0 s)
 F10.csv: 10 rows
@@ -128,8 +160,8 @@ S9.csv: 264 rows
 == open/figures/check_paper.py: PASS (0 s)
 Paper data inventory verified for 31 datasets
 
-== open/energy/check.py: PASS (1 s)
-62 ablation rows, 18 comparison rows, and synthetic rail mean 2 W
+== open/energy/check.py: PASS (0 s)
+62 ablation rows and synthetic rail mean 2 W
 Board board_B: six paired estimates and both intervals reproduced
 Board board_A: six paired estimates and both intervals reproduced
 
@@ -148,7 +180,7 @@ Exact integer reference: detector48.expected.json
 48000 F-D 2400 exact PCM samples
 48000 F-J 2400 exact PCM samples
 
-== open/poison/check.py: PASS (4 s)
+== open/poison/check.py: PASS (2 s)
 16000 F-D K=40 live taint contained and 0 LSB with poisoning
 16000 F-D K=52 live taint contained and 0 LSB with poisoning
 16000 F-D K=64 live taint contained and 0 LSB with poisoning
@@ -162,7 +194,23 @@ Exact integer reference: detector48.expected.json
 48000 F-J K=128 live taint contained and 0 LSB with poisoning
 48000 F-J K=256 live taint contained and 0 LSB with poisoning
 
-== open/theorems/check.py: PASS (45 s)
+== open/theorems/finite_bound.py: PASS (1 s)
+2100 cases in exact fractions: the policy of the paper needs the fewest checks
+200 hops: at least 5.785 checks on average, lower bound 5.074
+12000 hops: at least 362.380 checks on average, lower bound 361.672
+Design point, 20000 stream lengths in floating point: largest distance to the lower bound 0.963
+22100 cases, no violation
+
+== open/theorems/energy_bound.py: PASS (1 s)
+6561 short cost sequences: no policy below the bound
+equal costs: least share 3.02%, policy of the paper 3.02%
+random costs: least share 2.40%, policy of the paper 3.01%
+bursts: least share 2.97%, policy of the paper 3.01%
+a free hop in every 20: least share 2.34%, policy of the paper 3.02%
+a free hop in every 62: least share 2.34%, policy of the paper 3.01%
+Long run: bound 2.34%, policy of the paper 3.02%
+
+== open/theorems/check.py: PASS (40 s)
 Exact receipt: price.py
 Exact receipt: thm41.py
 Exact receipt: thm42.py
@@ -175,16 +223,16 @@ Exact receipt: thm43.py floor half
 Exact receipt: thm43.py floor low
 Exact receipt: thm43.py floor onset
 
-== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (2 s)
+== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (1 s)
 Prepared 20 clips with exact SHA256
 
-== open/benchmarks/cpu/check.py --pcm prepared: PASS (7 s)
+== open/benchmarks/cpu/check.py --pcm prepared: PASS (6 s)
 CPU stream: 24 fixture outputs at 0 LSB
 
-== open/benchmarks/gpu/check.py prepared: PASS (56 s)
+== open/benchmarks/gpu/check.py prepared: PASS (53 s)
 GPU-kernel host emulation: 80 complete clips at 0 LSB
 
-== open/benchmarks/check.py --pcm prepared: PASS (127 s)
+== open/benchmarks/check.py --pcm prepared: PASS (121 s)
 Baseline tables: 70 aggregate rows, 8 GPU rows, 160 Arm host parity rows
 o3 16000 F-D: 20 exact outputs
 o3 16000 F-J: 20 exact outputs

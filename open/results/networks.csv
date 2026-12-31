@@ -1,0 +1,15 @@
+model,venue,parameters_M,MAC_per_s_G,streaming_and_future_input,VCTK_published_LSD,VCTK_published_ViSQOL,published_in,VCTK_run_here_LSD,VCTK_run_here_ViSQOL,English_LSD,English_ViSQOL,Spanish_LSD,Spanish_ViSQOL
+NU-Wave 2,Interspeech'22,1.70,222,No (whole clip),1.12,2.17,SFNet paper,1.20,2.17,1.82,2.28,1.51,2.70
+UDM+,ICASSP'23,2.31,2389,No (whole clip),1.03,2.81,SFNet paper,,,,,,
+mdctGAN,Interspeech'23,103.8,76.4,No (0.68 s),0.93,2.96,SFNet paper,1.00,2.82,1.39,3.08,1.10,3.45
+AERO,ICASSP'23,20.5,51.8,No,0.90,3.26,SFNet paper,,,,,,
+AP-BWE,TASLP'25,29.8,17.9,No (52.5 ms),0.85,3.33,SFNet paper,0.89,3.46,1.55,2.88,1.25,3.13
+VM-ASR,TASLP'25,3.01,1.17,No (2.56 s),0.63,3.04,UPVM-ASR paper,0.89,3.49,1.43,3.03,1.18,3.18
+UPVM-ASR,IoT-J'26,0.41,0.39,No (2.56 s),0.55,2.93,UPVM-ASR paper,,,,,,
+SEANet,ICASSP'21,8.88,26.1,Yes,0.88,3.14,SFNet paper,,,,,,
+SFNet,TASLP'26,1.33,0.88,Yes,0.85,3.36,SFNet paper,,,,,,
+SFNet-lite,TASLP'26,0.57,0.13,Yes,0.85,3.33,SFNet paper,,,,,,
+BAE-Net,ICASSP'24,3.08,0.31,Yes,0.78,,BAE-Net paper,,,,,,
+BAE-Net-lite,ICASSP'24,0.57,0.057,Yes,0.80,,BAE-Net paper,,,,,,
+"This work, large network",,0.0035,0.039,Yes (2 ms),,,,1.31,2.66,1.09,3.10,1.17,3.59
+"This work, small network",,0.0017,0.0065,Yes (2 ms),,,,1.17,2.60,1.21,2.98,1.09,3.52

@@ -1,6 +1,7 @@
 """Recompute the energy, policy and platform numbers printed in the paper."""
 import csv
 import json
+import math
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
@@ -24,7 +25,9 @@ show("Lowest rate of checks (%)", round(100 * price, 2), 3.02)
 show("Longest blind time (s)", round(limit * 0.005, 2), 0.31)
 hops = 720_000
 draw = (3 * 2**25 - hops) / (2**32 - hops)
-show("Bound on misses in one hour (%)", round(100 * (1 - draw) / draw * (hops * price / 128 + 9) / hops, 2), 1.04)
+checks = 32 + price * (hops - 32 + limit + 1)  # 32 initial checks, then the upper bound of Theorem 3
+bound = 100 * (1 - draw) / draw * (checks / 128 + 9) / hops
+show("Bound on misses in one hour (%, rounded up)", math.ceil(100 * bound) / 100, 1.05)
 
 # Energy per hop with glitches and metal fill: policy, safe fixed cutoff, complete band
 spec = json.loads((paper / "d.json").read_text())["spec"]
@@ -44,7 +47,7 @@ for arm, target in (("predictor", 5.18), ("fixed", 6.98), ("last_observed", 6.13
     show(f"Large network, {arm} (uJ per hop)", round(energy["48", "FD", arm], 2), target)
 for arm, target in (("fixed", (35, 14)), ("fixed_static", (30, 11)), ("last_observed", (18, 7))):
     found = tuple(round(100 * (energy["48", p, arm] / energy["48", p, "predictor"] - 1)) for p in ("FD", "FJ"))
-    show(f"Table II, {arm} (%, large and small)", found, target)
+    show(f"Table IV, {arm} (%, large and small)", found, target)
 for arm, target in (("predictor", (0.64, 0.70)), ("fixed_static", (0.76, 1.05))):
     worst = [float(policies[r, p, arm]["worst_cell_pct"]) for r in ("16", "48") for p in ("FD", "FJ")]
     show(f"Worst miss rate, {arm} (%)", (round(min(worst), 2), round(max(worst), 2)), target)
@@ -81,4 +84,34 @@ print(f"One Arm core, net of idle (times): {1000 * float(single[0]['J_per_s_audi
 assert len(single) == 1 and round(1000 * float(single[0]["J_per_s_audio_net"]) / own) == 135
 show("Complete band: one Arm core and GPU (times)",
      (int(1000 * float(single[0]["J_per_s_audio_net"]) / full), round(platform["gpuN"][1] / full)), (62, 23))
+# Table VI: energy per output sample and the projections to 28 nm (energy linear, area quadratic in the node)
+lowest = {}
+
+
+def half(text):  # half a unit of the last printed digit
+    return 0.5 * 10 ** -len(text.partition(".")[2]) + 1e-9
+
+
+for r in table(root / "open/energy/processors.csv"):
+    shrink = 28 / float(r["Technology_nm"])
+    area = float(r["Area_mm2"]) * shrink ** 2
+    assert abs(area - float(r["Area_at_28_nm_mm2"])) <= half(r["Area_at_28_nm_mm2"]) + half(r["Area_mm2"]) * shrink ** 2, r["work"]
+    if r["Energy_per_sample_nJ"]:
+        power, spread = float(r["Power_mW"]), half(r["Power_mW"])
+        if r["work"].startswith("This work"):  # unrounded value of the large network
+            power = float(spec["F-D corrected"][r["work"] == "This work 48 kHz"].split("/")[0]) / 5
+            assert abs(power - float(r["Power_mW"])) <= spread
+            spread = 0
+        rate = float(r["Audio_rate_kHz"])
+        sample, scaled = 1000 * power / rate, 1000 * power / rate * shrink
+        for value, text, factor in ((sample, r["Energy_per_sample_nJ"], 1), (scaled, r["Projected_to_28_nm_nJ"], shrink)):
+            assert abs(value - float(text)) <= half(text) + 1000 * spread / rate * factor, (r["work"], value, text)
+        lowest[r["work"]] = sample, scaled
+        print(f"{r['work']}: {sample:.1f} nJ per output sample, {scaled:.1f} nJ at 28 nm, {area:.2f} mm2 at 28 nm")
+ours = [value for work, value in lowest.items() if work.startswith("This work")]
+digital = 1000 * 0.62 / 16  # digital part of TCAS-II'26 alone
+others = [value for work, value in lowest.items() if not work.startswith("This work")] + [(digital, digital * 28 / 65)]
+assert len(ours) == 2 and max(v[0] for v in ours) < min(v[0] for v in others)
+ratio = min(v[1] for v in others) / max(v[1] for v in ours)
+show("Energy at 28 nm, next entry over ours (times, rounded down)", math.floor(10 * ratio) / 10, 2.4)
 print("Paper numbers recomputed")

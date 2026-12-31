@@ -1,0 +1,7 @@
+6561 short cost sequences: no policy below the bound
+equal costs: least share 3.02%, policy of the paper 3.02%
+random costs: least share 2.40%, policy of the paper 3.01%
+bursts: least share 2.97%, policy of the paper 3.01%
+a free hop in every 20: least share 2.34%, policy of the paper 3.02%
+a free hop in every 62: least share 2.34%, policy of the paper 3.01%
+Long run: bound 2.34%, policy of the paper 3.02%

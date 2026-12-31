@@ -1,0 +1,17 @@
+work,title,Function,Output,Evidence,Technology_nm,Supply_V,Clock_MHz,Area_mm2,Area_at_28_nm_mm2,SRAM_kB,Parameters_k,Weight_memory_kB,Weight_bits,Audio_rate_kHz,Latency_ms,Analog_included,Power_mW,Energy_per_frame_uJ,Energy_per_sample_nJ,Projected_to_28_nm_nJ,Work_follows_listener,Bound_on_error_run
+This work 16 kHz,this design,BWE,Audio,Layout,130,1.2,6.1,25.0,1.2,91,3.5,3.5,8,16,7.7-8.0,No,0.50,2.5,31,6.8,Yes,Proved
+This work 48 kHz,this design,BWE,Audio,Layout,130,1.2,12.3,38.4,1.8,190.5,3.5,3.5,8,48,8.1-9.5,No,1.24,6.2,26,5.6,Yes,Proved
+JSSC'20,A 2.17-mW acoustic DSP processor with CNN-FFT accelerators for intelligent hearing assistive devices,SE,Audio,Chip,40,0.6,5,4.2,2.1,327,495,248,4,16,41.9,No,2.17,17.4,136,94.9,,
+TCAS-I'20,A 1.5 mW programmable acoustic signal processor for hearing assistive devices with speech intelligibility enhancement,HA,Audio,Layout,40,0.7,10.5,0.3,0.15,32,,,,16,1.05,No,1.5,,94,65.6,,
+OJCAS '24,A low-power streaming speech enhancement accelerator for edge devices,SE,Audio,Estimate,40,0.9,62.5,0.37,0.18,53.8,55.9,69.9,FP10,8,,No,8.08,129,1010,707,,
+JSSC'25,A real-time speech enhancement processor for hearing aids in 28-nm CMOS,SE,Audio,Chip,28,0.8,2.5,0.81,0.81,35,56,28,4,16,40.0,No,0.74,11.8,46,46.3,,
+TBCAS '25,SmartHeaP: A high-level programmable and customized hearing aid system on chip integrated in a research hearing aid prototype,HA,Audio,Chip,22,0.5/0.65,5,7.36,11.9,2875,,,,16,8,No,1.45,5.8,91,115,,
+TCAS-II'26,A 970-uW hearing-aid SoC with oversampling beamforming front-end and RNN-based real-time speech enhancement,HA + SE,Audio,Chip,65,0.8/1.2,8.2,5,0.93,74,29.7,29.7,8,16,7.73,Yes,0.97,3.88,61,26.1,,
+ESL'26,A low-SRAM fully streaming accelerator for real-time speech enhancement,SE,Audio,Layout,40,0.9,100,0.72,0.35,16.6,5.7,22.8,FP32,16,6.24,No,12.6,126,789,552,,
+TCAS-I'26,U-Sparta: A unified speech processing accelerator for real-time applications,7 tasks,Both,Estimate,55,1.08,50,3.61,0.94,,,910-2490,,,118,No,22.6,,,,,
+JSSC'18,A low-power speech recognizer and voice activity detector using deep neural networks,ASR,Label,Chip,65,0.6-1.2,3,13.2,2.4,730,,,,,,No,0.17-7.8,1.7-78,,,,
+JSSC'20,Vocell: A 65-nm speech-triggered wake-up SoC for 10-uW keyword spotting and speaker verification,KWS + SV,Label,Chip,65,0.6-1.2,0.25,2.56,0.48,105,,32,4,16,16,Yes,0.0106,0.17,,,,
+JSSC'23,A 16-nm SoC for noise-robust speech and NLP edge AI inference with Bayesian sound source separation and attention-based DNNs,SE + ASR,Label,Chip,16,0.8,440-715,21.8,66.8,9800,,,FP8,,18,No,111,2240,,,,
+ISSCC '25,An 8.62-uW 75-dB-DR end-to-end spoken-language-understanding SoC with channel-level AGC and temporal-sparsity-aware streaming-mode RNN,SLU,Label,Chip,65,0.6-0.9,0.25,2.23,0.41,48,,48,8,,,Yes,0.0086,0.09,,,,
+TCAS-I'26,A 2.2-uW keyword spotting system with filterbank learning and attention-aware soft-threshold denoising in 28-nm CMOS,KWS + SV,Label,Chip,28,0.42,0.064,0.37,0.37,9,,,4,8,16,,0.0022,0.04,,,,
+JSSC'26,A 174/756-nW 6-class keyword spotting ASIC with delta/successive-approximation dual-mode quantizer,KWS,Label,Chip,180,0.8/1.0,0.256,3.94,0.10,6.5,,6.5,5,16,14,,0.0008,,,,,

@@ -1,0 +1,5 @@
+2100 cases in exact fractions: the policy of the paper needs the fewest checks
+200 hops: at least 5.785 checks on average, lower bound 5.074
+12000 hops: at least 362.380 checks on average, lower bound 361.672
+Design point, 20000 stream lengths in floating point: largest distance to the lower bound 0.963
+22100 cases, no violation
