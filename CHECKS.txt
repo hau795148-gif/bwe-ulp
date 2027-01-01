@@ -39,7 +39,7 @@ Privacy controls detected 34 plants in 11 categories
 Privacy scan clean
 
 == verify.py: PASS (0 s)
-Integrity verified for 1217 sealed files
+Integrity verified for 1224 sealed files
 
 == open/results/check.py: PASS (1 s)
 Hearing metrics: 44 of 44 cells equivalent within 0.01
@@ -71,7 +71,7 @@ Telephone filter: large network 2.58 (loss 0.28), AP-BWE 2.44 (loss 0.73)
 Lowest rate of checks (%): 3.02
 Longest blind time (s): 0.31
 Bound on misses in one hour (%, rounded up): 1.05
-F-D, 16000 Hz: uW, saving to fixed, saving to complete band (%): (498, 12.5)
+F-D, 16000 Hz: uW, saving to fixed, saving to complete band (%): (501, 12.5)
 F-J, 16000 Hz: uW, saving to fixed, saving to complete band (%): (350, 2.9)
 F-D, 48000 Hz: uW, saving to fixed, saving to complete band (%): (1255, 22.4, 53.4)
 F-J, 48000 Hz: uW, saving to fixed, saving to complete band (%): (913, 9.4, 33.2)
@@ -99,7 +99,7 @@ Four Arm cores, net of idle (times): 139
 Loaded GPU, net of idle (times): 50
 One Arm core, net of idle (times): 134
 Complete band: one Arm core and GPU (times): (62, 23)
-This work 16 kHz: 31.1 nJ per output sample, 6.7 nJ at 28 nm, 1.16 mm2 at 28 nm
+This work 16 kHz: 31.3 nJ per output sample, 6.7 nJ at 28 nm, 1.16 mm2 at 28 nm
 This work 48 kHz: 26.1 nJ per output sample, 5.6 nJ at 28 nm, 1.78 mm2 at 28 nm
 JSSC'20: 135.6 nJ per output sample, 94.9 nJ at 28 nm, 2.06 mm2 at 28 nm
 TCAS-I'20: 93.8 nJ per output sample, 65.6 nJ at 28 nm, 0.15 mm2 at 28 nm
@@ -109,6 +109,15 @@ TBCAS '25: 90.6 nJ per output sample, 115.3 nJ at 28 nm, 11.92 mm2 at 28 nm
 TCAS-II'26: 60.6 nJ per output sample, 26.1 nJ at 28 nm, 0.93 mm2 at 28 nm
 ESL'26: 787.5 nJ per output sample, 551.2 nJ at 28 nm, 0.35 mm2 at 28 nm
 Energy at 28 nm, next entry over ours (times, rounded down): 2.4
+Large network, energy per input sample, 16 and 48 kHz (nJ): (63, 157)
+Policy in the cases with the fixed cutoff (number, least and largest change in %): (5, -1.2, 4.3)
+Saving against the complete band that the checks leave, least of four (%): 96.6
+Fig. 23, F-D48000: (18000.0, 2300.0, 139, 50, 2.1)
+Fig. 23, F-J16000: (60000.0, 756, 49, 32, 1.04)
+Netlist replays: runs, samples, decisions, wrong: (8, 542400, 3472, 0)
+Fig. 5(c), best simple rule and predictor (%): ((31, 69), (34, 65), (32, 59), (29, 49))
+Power from the summary, large and small network at 16 kHz, then 48 kHz (uW): (501, 350, 1255, 913)
+Fig. 15(c), ordinary and check hop at 16 kHz, then 48 kHz (uJ): (2.1, 2.4, 6.8, 11.3)
 Paper numbers recomputed
 
 == open/results/network_size.py: PASS (0 s)
@@ -119,6 +128,9 @@ F-J: 1744 weights, 32672 operations per hop, 0.0065 G per second (complete netwo
 NU-Wave 2, VCTK_run_here: LSD 1.197, ViSQOL 2.166
 NU-Wave 2, English: LSD 1.819, ViSQOL 2.283
 NU-Wave 2, Spanish: LSD 1.510, ViSQOL 2.699
+UDM+, VCTK_run_here: LSD 0.992, ViSQOL 3.027
+UDM+, English: LSD 1.659, ViSQOL 2.409
+UDM+, Spanish: LSD 1.321, ViSQOL 2.753
 mdctGAN, VCTK_run_here: LSD 1.005, ViSQOL 2.818
 mdctGAN, English: LSD 1.390, ViSQOL 3.077
 mdctGAN, Spanish: LSD 1.104, ViSQOL 3.451
@@ -131,7 +143,7 @@ This work, large network, English: LSD 1.093, ViSQOL 3.100
 This work, large network, Spanish: LSD 1.167, ViSQOL 3.594
 This work, small network, English: LSD 1.211, ViSQOL 2.980
 This work, small network, Spanish: LSD 1.086, ViSQOL 3.515
-15 pairs of scores recomputed; 3 pairs on VCTK (both networks and AP-BWE) are given as values only
+18 pairs of scores recomputed; 3 pairs on VCTK (both networks and AP-BWE) are given as values only
 
 == open/figures/check.py: PASS (0 s)
 F12.csv: 37235 rows
@@ -154,7 +166,7 @@ S3.csv: 320 rows
 S8.csv: 18 rows
 
 == open/figures/check_paper.py: PASS (0 s)
-Paper data inventory verified for 31 datasets
+Paper data inventory verified for 34 datasets
 
 == open/energy/check.py: PASS (0 s)
 Synthetic rail mean 2 W
@@ -212,7 +224,14 @@ a free hop in every 20: least share 2.34%, policy of the paper 3.02%
 a free hop in every 62: least share 2.34%, policy of the paper 3.01%
 Long run: bound 2.34%, policy of the paper 3.02%
 
-== open/theorems/check.py: PASS (40 s)
+== open/theorems/two_promises.py: PASS (1 s)
+405818 pairs of q and L: largest ratio 1.581972 below 1.581977, at q = 1e-05, L = 99999
+Processor: 3.02% for both, 1.59% and 2.34% alone, ratio 1.29
+Simulation, q = 0.0234, L = 62: 3.02%, formula 3.02%
+Simulation, q = 0.1000, L = 9: 15.31%, formula 15.35%
+Simulation, q = 0.0200, L = 20: 5.78%, formula 5.78%
+
+== open/theorems/check.py: PASS (39 s)
 Exact receipt: price.py
 Exact receipt: thm41.py
 Exact receipt: thm42.py
@@ -225,13 +244,13 @@ Exact receipt: thm43.py floor half
 Exact receipt: thm43.py floor low
 Exact receipt: thm43.py floor onset
 
-== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (3 s)
+== open/vectors/prepare.py VCTK-Corpus-0.92.zip prepared: PASS (1 s)
 Prepared 20 clips with exact SHA256
 
 == open/benchmarks/cpu/check.py --pcm prepared: PASS (6 s)
 CPU stream: 24 fixture outputs at 0 LSB
 
-== open/benchmarks/gpu/check.py prepared: PASS (53 s)
+== open/benchmarks/gpu/check.py prepared: PASS (52 s)
 GPU-kernel host emulation: 80 complete clips at 0 LSB
 
 == open/benchmarks/check.py --pcm prepared: PASS (120 s)

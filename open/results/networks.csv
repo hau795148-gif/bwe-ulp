@@ -1,6 +1,6 @@
 model,venue,parameters_M,MAC_per_s_G,streaming_and_future_input,VCTK_published_LSD,VCTK_published_ViSQOL,published_in,VCTK_run_here_LSD,VCTK_run_here_ViSQOL,English_LSD,English_ViSQOL,Spanish_LSD,Spanish_ViSQOL
 NU-Wave 2,Interspeech'22,1.70,222,No (whole clip),1.12,2.17,SFNet paper,1.20,2.17,1.82,2.28,1.51,2.70
-UDM+,ICASSP'23,2.31,2389,No (whole clip),1.03,2.81,SFNet paper,,,,,,
+UDM+,ICASSP'23,2.31,2389,No (whole clip),1.03,2.81,SFNet paper,0.99,3.03,1.66,2.41,1.32,2.75
 mdctGAN,Interspeech'23,103.8,76.4,No (0.68 s),0.93,2.96,SFNet paper,1.00,2.82,1.39,3.08,1.10,3.45
 AERO,ICASSP'23,20.5,51.8,No,0.90,3.26,SFNet paper,,,,,,
 AP-BWE,TASLP'25,29.8,17.9,No (52.5 ms),0.85,3.33,SFNet paper,0.89,3.46,1.55,2.88,1.25,3.13

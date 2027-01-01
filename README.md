@@ -53,6 +53,7 @@ The file `CHECKS.txt` holds the output of our own complete run.
 | Retained spectrum identical to the complete computation, every computed bin has a path to the output (Theorems 1 and 2) | `open/poison/check.py`: random noise in all omitted values, 12 cases, integer reference |
 | Fewest checks on average for every stream length, 22,100 cases (Theorem 3) | `open/theorems/finite_bound.py`: exact optimization |
 | Least energy of the checks for any policy with P1 and P2 (Discussion) | `open/theorems/energy_bound.py` |
+| Both promises together need less than 1.6 times the checks of the more expensive one (Corollary 2) | `open/theorems/two_promises.py` |
 | Lowest rate of checks 3.02%, blind time 0.31 s, mean miss rate of at most 1.05% in one hour (Theorems 3 and 4) | `open/results/paper_numbers.py` |
 | Bound on misses, 45.0% against 0.93% for a sound that reacts to the checks (Theorem 4) | `open/theorems/check.py` |
 | Integer predictor and detector | `open/policy/check.py` |
@@ -63,18 +64,22 @@ The file `CHECKS.txt` holds the output of our own complete run.
 | Contribution of each circuit mechanism (Table IV) | `open/results/paper_numbers.py`, data in `open/energy/ablation_circuit.csv` |
 | 252 programs, 20 of 2,772 pairs above the fixed cutoff | `open/results/paper_numbers.py`, `open/programs/check.py` |
 | Arm, GPU and CPU run the same model bit for bit | `open/benchmarks/` (with the VCTK file) |
-| Energy ratios of 134, 139 and 50 times to Arm and GPU | `open/results/paper_numbers.py` |
+| Energy ratios to Arm, CPU and GPU (Fig. 23), 134 times for one Arm core | `open/results/paper_numbers.py` |
+| The checks leave at least 96.6% of the saving against the complete band | `open/results/paper_numbers.py`, data in `weights_and_fits/energy/policy_steps.csv` |
+| Policy in the five cases with the fixed cutoff, -1.2 to +4.3% | `open/results/paper_numbers.py` |
+| 3,472 decisions and 542,400 samples on the routed netlists | totals only, `open/results/netlist_runs.csv` |
 | ViSQOL gain of 0.137 and 0.147 on two unseen corpora, 1,008 clips, 95 speakers | `open/results/check.py`: from per-clip scores |
 | Scores of AP-BWE, VM-ASR, mdctGAN and NU-Wave 2, telephone filter | `open/results/check.py`: from per-clip scores |
 | Weights and operations of both networks at 48 kHz (Table V) | `open/results/network_size.py`: from the descriptors |
-| Scores of the networks for bandwidth extension (Table V) | `open/results/networks.py`: 15 pairs from per-clip scores, data in `open/results/networks.csv` |
-| Energy per output sample and projections to 28 nm (Table VI) | `open/results/paper_numbers.py`, data in `open/energy/processors.csv` |
+| Scores of the networks for bandwidth extension (Table V) | `open/results/networks.py`: 18 pairs from per-clip scores, data in `open/results/networks.csv` |
+| Energy per output and input sample, projections to 28 nm (Table VI) | `open/results/paper_numbers.py`, data in `open/energy/processors.csv` |
 | Policy equivalent to the complete band in HASPI and HASQI, 44 of 44 | `open/results/check.py`: from per-clip scores |
 | Energy differences on two FPGA boards with their intervals | `open/energy/check.py`: from the measured windows |
 
 The per-clip scores were computed with the public tools named in the paper.
 The package contains the scores but neither the audio nor the weights of the
-other models. The simulations of the hardware description, the formal proofs,
+other models. UDM+ was scored on 530 of the 1,008 clips of unseen speech, with all
+95 speakers, and on all 180 VCTK clips. The simulations of the hardware description, the formal proofs,
 the timing and layout checks, and the measurements themselves cannot be
 repeated with this package.
 
@@ -95,6 +100,10 @@ repeated with this package.
 - `L3` means a model or an estimate, `L4` a simulation or a host test, `L5+`
   data from a layout, and `L12` a measurement on an FPGA board.
 
+In `weights_and_fits/policy/`, the energies at 16 kHz use the energy curve before the
+final weights (differences of up to 0.8%); the final values behind Fig. 5 are in
+`weights_and_fits/figures/paper/pol.json`.
+
 `weights_and_fits/figures/paper/index.csv` describes each file of paper data.
 In `ledger.json`, the entries `steps` and `closed` stem from an earlier way of
 counting power and must not be combined with the entries `off`. Names of
@@ -110,6 +119,14 @@ The recordings are available from their publishers only:
 [English dialects](https://www.openslr.org/83/),
 [Chilean Spanish](https://www.openslr.org/71/) and
 [Colombian Spanish](https://www.openslr.org/72/).
+
+## Versions
+
+Version 1.1 replaces the factors for glitches and metal fill of the 16-kHz design
+by values simulated with the final weights. The estimated power of the large
+network at 16 kHz changes from 498 to 501 uW. It also adds the checks of the
+energy per input sample, of the price of the checks, and of Fig. 23.
+The scores of UDM+ and the check of Corollary 2 are new.
 
 ## Licences
 

@@ -1,6 +1,6 @@
 file,what_it_shows,source_receipt_sha256,receipt_kind
 b.json,"Board pairing, job counts, dropped slots and late programs",268772435aea83cfc3f4c4b37beb44eb688d328641d050f48ae4f5239f93e09c,source snapshot SHA256
-d.json,"Hold-out, interval, spectral and block summaries",dc63ec0890378acf9899baa5c1bf68f4afa1bf65956f1805f6ab6efedf26a0b9,source snapshot SHA256
+d.json,"Hold-out, interval, spectral and block summaries",ae18e66c88d94a27f3a1d5b4719f349ea803a15db2cac42d2b047270690ea5b8,source snapshot SHA256
 e.json,"Listener, hop trace, energy, slack and physical summaries",d8465724933d4eae04c0367ec92f81e3e14ae5d671e1fabaa24314012bb11f96,source snapshot SHA256
 f.json,"Memory, operation counts, adaptive cutoff, quality and latency",71464aa644e841624e3db4c2c3e6b4d2d8dd6c819dde5a479108fde3fd20978f,source snapshot SHA256
 gpu_rows.json,GPU baseline display values,809276cf4c6148c6b0e09ffc2ec53154ca1122b5e02d28501a853ec654d35a74,source snapshot SHA256
@@ -30,3 +30,6 @@ scores_mdctgan_N.csv,"mdctGAN official weights, Nigerian English corpus",c2784fb
 scores_mdctgan_A.csv,"mdctGAN official weights, Latin American Spanish corpus",410fbb16688351de027a177a31143c2517ebf227353bd0d3ef4dc34dbcd6947d,result table SHA256
 scores_nuwave2_N.csv,"NU-Wave 2 official weights, Nigerian English corpus",f480848da1bf788177b602be096431dd582e01304d7a3bb8fcdacfe39a7458ed,result table SHA256
 scores_nuwave2_A.csv,"NU-Wave 2 official weights, Latin American Spanish corpus",c074e4eaaf09c3c31481ec3aa55f04d446036bc3fc801b189e3dd1f93035bf2b,result table SHA256
+scores_udm_V.csv,"UDM+ official weights, VCTK clips",8b4a9f3a80e236d4c0d064e4d211b2d4ca69507426fb07bbd504da1bcfb95efb,result table SHA256
+scores_udm_N.csv,"UDM+ official weights, Nigerian English corpus",4eaff87cf33263d6cf728d306bbd7dc7455ed94100307370ad2cac032ab7d1a1,result table SHA256
+scores_udm_A.csv,"UDM+ official weights, Latin American Spanish corpus",7c9e56d107a3ac03fa883499efa9c582fec87022e659427e8a466baa7718ecf3,result table SHA256

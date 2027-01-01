@@ -29,7 +29,7 @@ for r in rows(data / "scores_holdout.csv"):
     groups[r["model"], r["corpus"]].append(r)
 for (model, corpus), table in groups.items():
     found[model, corpus] = means(table)
-for model, key in (("VM-ASR", "vmasr"), ("mdctGAN", "mdctgan"), ("NU-Wave 2", "nuwave2")):
+for model, key in (("VM-ASR", "vmasr"), ("mdctGAN", "mdctgan"), ("NU-Wave 2", "nuwave2"), ("UDM+", "udm")):
     for corpus in "VNA":
         found[model, corpus] = means(r for r in rows(data / f"scores_{key}_{corpus}.csv") if r["input"] == "shared")
 names = {"This work, large network": "large", "This work, small network": "small"}
@@ -47,5 +47,5 @@ for r in table:
         assert all(abs(a - b) < 0.0056 for a, b in zip(printed, value)), (r["model"], name, printed, value)
         cells += 1
         print(f"{r['model']}, {name}: LSD {value[0]:.3f}, ViSQOL {value[1]:.3f}")
-assert (cells, missing) == (15, 3), (cells, missing)
+assert (cells, missing) == (18, 3), (cells, missing)
 print(f"{cells} pairs of scores recomputed; {missing} pairs on VCTK (both networks and AP-BWE) are given as values only")

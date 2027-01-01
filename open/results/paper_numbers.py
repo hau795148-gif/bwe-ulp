@@ -3,6 +3,7 @@ import csv
 import json
 import math
 from pathlib import Path
+from statistics import linear_regression
 
 root = Path(__file__).resolve().parents[2]
 paper = root / "weights_and_fits/figures/paper"
@@ -36,7 +37,7 @@ for r in listeners:
     mean_energy.setdefault((r["rate_hz"], r["program"], r["mode"]), []).append(float(r["energy_uJ"]))
 assert all(len(v) == 11 for v in mean_energy.values())
 mean_energy = {k: sum(v) / 11 for k, v in mean_energy.items()}
-printed = {("16000", "F-D"): (498, 12.5), ("16000", "F-J"): (350, 2.9),
+printed = {("16000", "F-D"): (501, 12.5), ("16000", "F-J"): (350, 2.9),
            ("48000", "F-D"): (1255, 22.4, 53.4), ("48000", "F-J"): (913, 9.4, 33.2)}
 for (rate, program), target in printed.items():
     policy, fixed, full = (mean_energy[rate, program, mode] for mode in ("policy", "fixed", "complete"))
@@ -138,4 +139,88 @@ others = [value for work, value in lowest.items() if not work.startswith("This w
 assert len(ours) == 2 and max(v[0] for v in ours) < min(v[0] for v in others)
 ratio = min(v[1] for v in others) / max(v[1] for v in ours)
 show("Energy at 28 nm, next entry over ours (times, rounded down)", math.floor(10 * ratio) / 10, 2.4)
+# Energy per input sample (8 kHz)
+show("Large network, energy per input sample, 16 and 48 kHz (nJ)",
+     tuple(round(1000 * mean_energy[rate, "F-D", "policy"] / 5 / 8) for rate in ("16000", "48000")), (63, 157))
+
+# The policy in the cases where the processor uses the fixed cutoff
+mean = lambda values: sum(values) / len(values)
+factor = lambda r: mean([float(r["glitch_low"]), float(r["glitch_high"])]) * mean([float(r["fill_low"]), float(r["fill_high"])])
+curve, extra = {}, {}
+for r in table(root / "weights_and_fits/energy/energy_per_cutoff.csv"):
+    curve.setdefault((r["rate_hz"], r["program"]), {})[int(r["K"])] = float(r["ordinary_uJ"])
+    extra[r["rate_hz"], r["program"]] = float(r["selection_uJ"]), float(r["check_uJ"])
+
+
+def ordinary(rate, program, k):
+    knots = sorted(curve[rate, program].items())
+    if rate == "48000" and k not in curve[rate, program]:  # straight line, as in open/energy/listeners.py
+        slope, offset = linear_regression(*zip(*knots))
+        return slope * k + offset
+    return next((low + (high - low) * (k - a) / (b - a) for (a, low), (b, high) in zip(knots, knots[1:]) if a <= k <= b))
+
+
+chosen = {}
+for r in table(root / "weights_and_fits/energy/selected_cutoffs.csv"):
+    chosen.setdefault((r["rate_hz"], r["program"], r["listener"]), {}).setdefault(r["sound"], []).append((r["K_or_check"], int(r["hops"])))
+change = []
+for r in listeners:
+    if r["mode"] != "policy" or r["uses"] == "policy":
+        continue
+    rate, program = r["rate_hz"], r["program"]
+    selection, check = extra[rate, program]
+    wires = mean([sum(n * (check if k == "check" else ordinary(rate, program, int(k)) + selection) for k, n in sound)
+                  / sum(n for _, n in sound) for sound in chosen[rate, program, r["listener"]].values()])
+    active = next(x for x in listeners if (x["rate_hz"], x["program"], x["uses"]) == (rate, program, "policy"))
+    change.append(100 * (wires * factor(active) / float(r["energy_uJ"]) - 1))
+show("Policy in the cases with the fixed cutoff (number, least and largest change in %)",
+     (len(change), round(min(change), 1), round(max(change), 1)), (5, -1.2, 4.3))
+
+# Price of the checks, wires only
+steps = {(r["rate_hz"], r["program"], r["step"]): float(r["wires_only_uJ"])
+         for r in table(root / "weights_and_fits/energy/policy_steps.csv")}
+kept = []
+for rate, program in curve:
+    wires = {mode: mean([float(r["wires_only_uJ"]) for r in listeners if (r["rate_hz"], r["program"], r["mode"]) == (rate, program, mode)])
+             for mode in ("complete", "fixed", "policy")}
+    for mode, step in (("complete", "complete band"), ("fixed", "fixed cutoff"), ("policy", "plus predictor")):
+        assert abs(wires[mode] - steps[rate, program, step]) < 1e-9, (rate, program, step)
+    saved = steps[rate, program, "complete band"] - steps[rate, program, "cutoff per hop"]
+    price = steps[rate, program, "plus checks"] - steps[rate, program, "cutoff per hop"]
+    kept.append(100 * (1 - price / saved))
+show("Saving against the complete band that the checks leave, least of four (%)", math.floor(10 * min(kept)) / 10, 96.6)
+
+# Fig. 23: ratios to the processor with the policy, net of idle power
+ratios = json.loads((paper / "plat.json").read_text())
+for key, rate, program, target in (("F-D48000", "48000", "F-D", (18000, 2300, 139, 50, 2.1)),
+                                   ("F-J16000", "16000", "F-J", (60000, 756, 49, 32, 1.04))):
+    base = mean_energy[rate, program, "policy"] / 5
+    raw = [min(ratios[key][name]) / base for name in ("gpu1", "i9", "arm", "gpuN")]
+    digits = lambda v: round(v, -3) if v >= 10000 else round(v, -2) if v >= 1000 else round(v)
+    own_ratio = mean_energy[rate, program, "complete"] / mean_energy[rate, program, "policy"]
+    show(f"Fig. 23, {key}", (*map(digits, raw), round(own_ratio, 1 if own_ratio > 2 else 2)), target)
+
+# Replays of the routed netlists with the policy active
+runs = table(root / "open/results/netlist_runs.csv")
+total = lambda name: sum(int(r[name]) for r in runs)
+show("Netlist replays: runs, samples, decisions, wrong", (total("runs"), total("output_samples"), total("decisions"),
+     total("wrong_samples") + total("wrong_decisions")), (8, 542400, 3472, 0))
+# Fig. 5(c): share of the ideal saving against the fixed cutoff
+selection = {tuple(r[:4]): r[4] for r in json.loads((paper / "pol.json").read_text())["A"]}
+share = {}
+for rate, program in ((48, "FD"), (48, "FJ"), (16, "FD"), (16, "FJ")):
+    e = {arm: selection[rate, program, arm, "mean"] for arm in ("fixed", "ideal", "predictor", "last_observed", "level")}
+    share[rate, program] = tuple(round(100 * (e["fixed"] - value) / (e["fixed"] - e["ideal"]))
+                                 for value in (min(e["last_observed"], e["level"]), e["predictor"]))
+show("Fig. 5(c), best simple rule and predictor (%)", tuple(share.values()), ((31, 69), (34, 65), (32, 59), (29, 49)))
+
+# Table II and Fig. 15(c): the block summary agrees with the energy per listener
+summary = json.loads((paper / "d.json").read_text())
+show("Power from the summary, large and small network at 16 kHz, then 48 kHz (uW)",
+     tuple(round(float(summary["spec"][f"{program} corrected"][column].split(" / ")[0]) * 200)
+           for column in (0, 1) for program in ("F-D", "F-J")), (501, 350, 1255, 913))
+show("Fig. 15(c), ordinary and check hop at 16 kHz, then 48 kHz (uJ)",
+     tuple(round(sum(float(row[key]) for row in summary["blk"] if row["kHz"] == rate), 1)
+           for rate in ("16", "48") for key in ("ordinary_total_uJ", "probe_total_uJ")), (2.1, 2.4, 6.8, 11.3))
+
 print("Paper numbers recomputed")
