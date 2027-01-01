@@ -1,0 +1,45 @@
+{
+  "title": "Reproducibility package for: Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Self-Checking at a Provably Minimum Rate",
+  "upload_type": "software",
+  "version": "1.0",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "description": "<p>Integer reference code, weights, data, and the numerical checks of the theorems for the paper \"Compute Only What Is Heard: A Listener-Adaptive Speech Bandwidth-Extension Processor With Self-Checking at a Provably Minimum Rate\".</p><p>Licenses: code, scripts, documentation, and checks are under Apache License 2.0. Everything in <code>weights_and_fits/</code> (network weights, predictor fits, and related training-derived material) is under Creative Commons Attribution-NonCommercial 4.0 International. See LICENSES.md.</p><p>Hardware source code, layouts, and speech recordings are not included. Power values are post-layout estimates.</p>",
+  "notes": "The folder weights_and_fits is licensed under CC BY-NC 4.0, all other files under Apache-2.0.",
+  "keywords": [
+    "speech bandwidth extension",
+    "hearing aids",
+    "adaptive computing",
+    "hardware accelerator",
+    "neural network processor",
+    "worst-case guarantee"
+  ],
+  "creators": [
+    {
+      "name": "Huynh, Long Hau",
+      "affiliation": "Ho Chi Minh City University of Technology and Engineering",
+      "orcid": "0009-0002-5992-4390"
+    },
+    {
+      "name": "Pham, Hoai Luan",
+      "affiliation": "Nara Institute of Science and Technology",
+      "orcid": "0000-0002-4272-0132"
+    },
+    {
+      "name": "Le, Vu Trung Duong",
+      "affiliation": "Nara Institute of Science and Technology",
+      "orcid": "0000-0002-0438-3809"
+    },
+    {
+      "name": "Nakashima, Yasuhiko",
+      "affiliation": "Nara Institute of Science and Technology",
+      "orcid": "0000-0002-9457-5061"
+    },
+    {
+      "name": "Ruan, Shanq-Jang",
+      "affiliation": "National Taiwan University of Science and Technology",
+      "orcid": "0000-0003-1075-8512"
+    }
+  ]
+}
